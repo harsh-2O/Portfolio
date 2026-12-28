@@ -36,11 +36,8 @@ const Ring = styled(motion.div)<{ $hover: boolean }>`
 `;
 
 const Label = styled(motion.span)`
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--accent-text);
   white-space: nowrap;
 `;

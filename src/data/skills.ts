@@ -26,8 +26,8 @@ export const skillCategories: SkillCategory[] = [
     accent: '#0071e3',
     icon: '\u{1F4BB}',
     skills: [
-      { name: 'Python', level: 95, demand: 96, description: 'Primary language for quant tooling, ML pipelines, data engineering, and production automation.' },
-      { name: 'C++', level: 82, demand: 78, description: 'Low-latency market data handlers, multithreaded systems, and performance-critical quant infrastructure.' },
+      { name: 'Python', level: 95, demand: 96, description: 'Primary language for backend tooling, ML pipelines, data engineering, and production automation.' },
+      { name: 'C++', level: 82, demand: 78, description: 'Multithreaded systems and performance-critical components.' },
       { name: 'Go', level: 70, demand: 82, description: 'Concurrent backend services and systems tooling with efficient parallelism and simple deployment.' },
       { name: 'TypeScript', level: 85, demand: 94, description: 'Type-safe frontends and full-stack apps with React and Node for reliable, maintainable code.' },
       { name: 'SQL', level: 88, demand: 90, description: 'Querying and modeling relational data for analytics, reporting, and production databases.' },
@@ -40,7 +40,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'AI / ML & Quant',
+    title: 'AI / ML',
     accent: '#5856d6',
     icon: '\u{1F9E0}',
     skills: [
@@ -52,8 +52,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Model Quantization', level: 72, demand: 80, description: 'Compressing models (INT8/FP16) for faster, cheaper inference without major accuracy loss.' },
       { name: 'ONNX', level: 68, demand: 65, description: 'Portable model format for cross-runtime deployment, optimization, and hardware acceleration.' },
       { name: 'Statistical Modeling', level: 80, demand: 75, description: 'Hypothesis testing, regression, and probabilistic inference for data-driven decisions.' },
-      { name: 'Time Series Analysis', level: 82, demand: 78, description: 'Forecasting and signal analysis on sequential market, sensor, or operational data.' },
-      { name: 'Risk Modeling', level: 75, demand: 72, description: 'Measuring and simulating portfolio or operational risk under varied market scenarios.' },
+      { name: 'Time Series Analysis', level: 82, demand: 78, description: 'Forecasting and signal analysis on sequential sensor or operational data.' },
+      { name: 'Risk Modeling', level: 75, demand: 72, description: 'Measuring and simulating operational risk under varied scenarios.' },
       { name: 'LangChain', level: 88, demand: 90, description: 'Framework for chaining LLM calls, tools, memory, and retrieval into production pipelines.' },
       { name: 'HuggingFace', level: 80, demand: 88, description: 'Open model hub and transformers ecosystem for NLP experimentation and fine-tuning.' },
     ],
@@ -176,7 +176,7 @@ export const skillCategories: SkillCategory[] = [
     accent: '#32ade6',
     icon: '\u{2601}\u{FE0F}',
     skills: [
-      { name: 'Low-latency Systems', level: 85, demand: 80, description: 'Sub-millisecond pipelines for market data ingestion, normalization, and order routing.' },
+      { name: 'Low-latency Systems', level: 85, demand: 80, description: 'Designing services around tight response-time budgets, then measuring and profiling them.' },
       { name: 'Multithreading', level: 80, demand: 78, description: 'Parallel execution across CPU cores for throughput in I/O-bound and compute-heavy workloads.' },
       { name: 'Docker', level: 88, demand: 92, description: 'Containerized builds and deployments for reproducible dev, staging, and production environments.' },
       { name: 'Git', level: 92, demand: 95, description: 'Version control, branching workflows, and collaborative code review across teams.' },

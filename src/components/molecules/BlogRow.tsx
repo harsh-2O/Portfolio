@@ -7,11 +7,10 @@ import type { BlogPost } from '../../types';
 
 interface BlogRowProps {
   post: BlogPost;
-  index: number;
   onOpen: (post: BlogPost) => void;
 }
 
-const Row = styled(motion.li)`
+const Row = styled.li`
   border-bottom: 1px solid var(--border);
 
   &:first-of-type {
@@ -39,10 +38,7 @@ const Meta = styled.span`
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 
@@ -84,9 +80,7 @@ const Tags = styled.span`
 `;
 
 const Tag = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
@@ -116,16 +110,11 @@ const Arrow = styled(motion.span)`
 `;
 
 /** One editorial blog row: mono meta, serif title, dek, and an arrow on hover. */
-export default function BlogRow({ post, index, onOpen }: BlogRowProps) {
+export default function BlogRow({ post, onOpen }: BlogRowProps) {
   const minutes = readTimeMinutes(post.content);
 
   return (
-    <Row
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ ...transitions.out, delay: index * 0.05 }}
-    >
+    <Row>
       <Trigger
         type="button"
         onClick={() => onOpen(post)}

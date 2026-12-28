@@ -47,9 +47,7 @@ const Icon = styled.span`
 `;
 
 const Size = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 `;

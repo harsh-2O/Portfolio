@@ -7,9 +7,10 @@
 export type Easing4 = [number, number, number, number];
 
 export const fonts = {
-  display: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
-  sans: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-  mono: "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+  display: "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+  sans: "'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+  /** Real code only. Labels and data use the sans. */
+  code: "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
 } as const;
 
 /** Seconds (framer-motion units). CSS receives millisecond equivalents. */
@@ -92,76 +93,76 @@ export interface Palette {
   codeText: string;
 }
 
-/** Ash light — warm-neutral greys, one burnt-orange accent. */
+/** Daylight: cool grey ground, navy ink, cable blue accent. */
 export const light: Palette = {
-  bg: '#F7F7F7',
-  bgTop: '#FFFFFF',
-  surface: '#FFFFFF',
-  surfaceElevated: '#FFFFFF',
-  surfaceSunken: '#EFEFEF',
-  bandTint: 'rgba(17, 17, 17, 0.018)',
-  text: '#111111',
-  textRgb: '17, 17, 17',
-  textMuted: '#6A6A6A',
-  textFaint: '#78736C',
+  bg: '#E2E8ED',
+  bgTop: '#E2E8ED',
+  surface: '#EEF2F5',
+  surfaceElevated: '#F6F8FA',
+  surfaceSunken: '#D5DDE4',
+  bandTint: 'transparent',
+  text: '#0E1C2E',
+  textRgb: '14, 28, 46',
+  textMuted: '#435366',
+  textFaint: '#516173',
   textOnAccent: '#FFFFFF',
-  textInverse: '#F7F7F7',
-  accent: '#C06000',
-  accentText: '#9A4C00',
-  accentSubtle: 'rgba(192, 96, 0, 0.07)',
-  accentLine: 'rgba(192, 96, 0, 0.28)',
-  accentRgb: '192, 96, 0',
-  border: '#E2E2E2',
-  borderStrong: '#CFCFCF',
-  ink: '#111111',
-  inkText: '#F7F7F7',
-  shadowSm: '0 1px 2px rgba(17, 17, 17, 0.04)',
-  shadowMd: '0 12px 32px -16px rgba(17, 17, 17, 0.18)',
-  shadowLg: '0 32px 64px -24px rgba(17, 17, 17, 0.28)',
-  scrollbar: 'rgba(17, 17, 17, 0.16)',
-  scrollbarHover: 'rgba(17, 17, 17, 0.3)',
-  headerBg: 'rgba(247, 247, 247, 0.88)',
-  overlay: 'rgba(17, 17, 17, 0.42)',
-  cursorRing: 'rgba(17, 17, 17, 0.45)',
+  textInverse: '#F2F5F7',
+  accent: '#1D46D8',
+  accentText: '#1A3FC2',
+  accentSubtle: 'rgba(29, 70, 216, 0.09)',
+  accentLine: 'rgba(29, 70, 216, 0.4)',
+  accentRgb: '29, 70, 216',
+  border: 'rgba(14, 28, 46, 0.14)',
+  borderStrong: 'rgba(14, 28, 46, 0.42)',
+  ink: '#0E1C2E',
+  inkText: '#F2F5F7',
+  shadowSm: '0 1px 2px rgba(14, 28, 46, 0.04)',
+  shadowMd: '0 12px 32px -16px rgba(14, 28, 46, 0.18)',
+  shadowLg: '0 32px 64px -24px rgba(14, 28, 46, 0.28)',
+  scrollbar: 'rgba(14, 28, 46, 0.16)',
+  scrollbarHover: 'rgba(14, 28, 46, 0.3)',
+  headerBg: '#EEF2F5',
+  overlay: 'rgba(14, 28, 46, 0.45)',
+  cursorRing: 'rgba(14, 28, 46, 0.5)',
   grainOpacity: '0.035',
-  codeBg: '#111111',
-  codeText: '#F2EDE6',
+  codeBg: '#0E1C2E',
+  codeText: '#EAF0F5',
 };
 
-/** Ash dark — deep warm charcoal, warm off-white text, the same accent lifted for contrast. */
+/** Night: navy ground, pale ink, cable yellow accent. */
 export const dark: Palette = {
-  bg: '#151413',
-  bgTop: '#1A1917',
-  surface: '#1C1B19',
-  surfaceElevated: '#201F1C',
-  surfaceSunken: '#111110',
-  bandTint: 'rgba(242, 237, 230, 0.02)',
-  text: '#F2EDE6',
-  textRgb: '242, 237, 230',
-  textMuted: '#A39E96',
-  textFaint: '#8E8880',
-  textOnAccent: '#151413',
-  textInverse: '#151413',
-  accent: '#E07A2E',
-  accentText: '#E8934F',
-  accentSubtle: 'rgba(224, 122, 46, 0.1)',
-  accentLine: 'rgba(224, 122, 46, 0.35)',
-  accentRgb: '224, 122, 46',
-  border: 'rgba(242, 237, 230, 0.1)',
-  borderStrong: 'rgba(242, 237, 230, 0.18)',
-  ink: '#F2EDE6',
-  inkText: '#151413',
+  bg: '#0E1C2E',
+  bgTop: '#0E1C2E',
+  surface: '#15263B',
+  surfaceElevated: '#1B2F47',
+  surfaceSunken: '#0A1524',
+  bandTint: 'transparent',
+  text: '#EDF2F6',
+  textRgb: '237, 242, 246',
+  textMuted: '#A9B8C7',
+  textFaint: '#8FA0B1',
+  textOnAccent: '#0E1C2E',
+  textInverse: '#0E1C2E',
+  accent: '#FFC41F',
+  accentText: '#FFCB3D',
+  accentSubtle: 'rgba(255, 196, 31, 0.12)',
+  accentLine: 'rgba(255, 196, 31, 0.45)',
+  accentRgb: '255, 196, 31',
+  border: 'rgba(237, 242, 246, 0.15)',
+  borderStrong: 'rgba(237, 242, 246, 0.42)',
+  ink: '#EDF2F6',
+  inkText: '#0E1C2E',
   shadowSm: '0 1px 2px rgba(0, 0, 0, 0.3)',
   shadowMd: '0 12px 32px -16px rgba(0, 0, 0, 0.6)',
   shadowLg: '0 32px 64px -24px rgba(0, 0, 0, 0.7)',
   scrollbar: 'rgba(242, 237, 230, 0.16)',
   scrollbarHover: 'rgba(242, 237, 230, 0.3)',
-  headerBg: 'rgba(21, 20, 19, 0.88)',
-  overlay: 'rgba(0, 0, 0, 0.6)',
-  cursorRing: 'rgba(242, 237, 230, 0.5)',
+  headerBg: '#15263B',
+  overlay: 'rgba(4, 10, 18, 0.65)',
+  cursorRing: 'rgba(237, 242, 246, 0.55)',
   grainOpacity: '0.05',
-  codeBg: '#0F0E0D',
-  codeText: '#F2EDE6',
+  codeBg: '#0A1524',
+  codeText: '#EDF2F6',
 };
 
 const cssEase = (e: Easing4) => `cubic-bezier(${e.join(', ')})`;
@@ -172,7 +173,7 @@ export function staticTokensToCss(): string {
   return `
     --font-display: ${fonts.display};
     --font-primary: ${fonts.sans};
-    --font-mono: ${fonts.mono};
+    --font-code: ${fonts.code};
 
     --dur-fast: ${ms(durations.fast)};
     --dur-base: ${ms(durations.base)};

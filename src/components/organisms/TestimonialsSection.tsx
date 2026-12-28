@@ -1,270 +1,117 @@
-import { useCallback, useRef, useState } from 'react';
 import styled from '@emotion/styled';
-import { motion, AnimatePresence } from '../../lib/motion';
 import SectionHeader from '../molecules/SectionHeader';
 import { useTestimonials } from '../../hooks/useTestimonials';
-import { fadeUp } from '../../motion/variants';
-import { sectionBand, sectionCentered } from '../../styles/layout';
+import { sectionCentered } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionCentered};
-  ${sectionBand};
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  position: relative;
+  gap: 0;
 `;
 
-const QuoteWrap = styled.div`
-  perspective: 1000px;
-  position: relative;
+const List = styled.ul`
+  list-style: none;
+  display: grid;
+  gap: clamp(3rem, 9vh, 6rem);
 `;
 
-const AmbientGlow = styled.div`
-  display: none;
-`;
+const Item = styled.li`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
 
-const QuoteCard = styled.div`
-  padding: clamp(1.75rem, 4vw, 3rem);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  border-left: 3px solid var(--accent);
-  position: relative;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: box-shadow 0.4s ease;
-
-  &::before {
-    content: '\u201C';
-    position: absolute;
-    top: 0.5rem;
-    left: 1.5rem;
-    font-size: clamp(3rem, 8vw, 5rem);
-    line-height: 1;
-    color: var(--accent-subtle);
-    font-family: Georgia, serif;
-    pointer-events: none;
-  }
-
-  &:hover {
-    box-shadow: var(--shadow-md);
-  }
-
-  ${media.md} {
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
+  ${media.lg} {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const GlowOrb = styled.div<{ $x: number; $y: number; $visible: boolean }>`
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--text-rgb), 0.05) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-  transform: translate(-50%, -50%);
-  left: ${({ $x }) => $x}px;
-  top: ${({ $y }) => $y}px;
-  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
-  transition: opacity 0.3s ease;
+const Pull = styled.blockquote`
+  font-size: clamp(1.4rem, 1rem + 1.7vw, 2.5rem);
+  font-weight: 550;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
 `;
 
-const Quote = styled(motion.blockquote)`
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.7;
-  font-weight: 400;
-  max-width: 100%;
-  color: var(--text-primary);
-  border: none;
-  padding: 0;
-  margin: 0;
-  padding-top: 1.5rem;
-  position: relative;
-  z-index: 1;
-`;
+const Full = styled.details`
+  margin-top: 1rem;
 
-const Author = styled(motion.div)`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-  padding-top: 1.25rem;
-  margin-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  position: relative;
-  z-index: 1;
-
-  ${media.sm} {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-`;
-
-const AuthorInfo = styled.div`
-  h3 {
-    font-size: var(--text-h2);
+  summary {
+    width: fit-content;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
     font-weight: 600;
+    color: var(--accent-text);
+    list-style: none;
   }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   p {
-    font-size: var(--text-small);
+    max-width: 68ch;
+    line-height: 1.6;
     color: var(--text-muted);
-    margin-top: 0.15rem;
-    line-height: 1.45;
   }
 `;
 
-const LinkedInLink = styled.a`
-  font-size: var(--text-small);
-  font-weight: 500;
-  color: var(--accent);
-  transition: opacity var(--transition);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
+const Who = styled.p`
+  color: var(--text-muted);
+  line-height: 1.45;
 
-  ${media.sm} {
-    white-space: normal;
+  strong {
+    display: block;
+    font-weight: 650;
+    color: var(--text-primary);
   }
 
-  &:hover {
-    opacity: 0.75;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--accent-text);
   }
-`;
-
-const Dots = styled.div`
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding-top: 0.5rem;
-`;
-
-const Dot = styled.button<{ $active: boolean }>`
-  width: ${({ $active }) => ($active ? '28px' : '8px')};
-  height: 8px;
-  border-radius: 100px;
-  border: none;
-  padding: 0;
-  background: ${({ $active }) =>
-    $active ? 'var(--accent)' : 'var(--text-muted)'};
-  opacity: ${({ $active }) => ($active ? 1 : 0.3)};
-  cursor: pointer;
-  transition: all var(--transition);
 `;
 
 export default function TestimonialsSection() {
-  const { testimonials, currentIndex, setCurrentIndex } = useTestimonials();
-  const current = testimonials[currentIndex];
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [glow, setGlow] = useState({ x: 0, y: 0 });
-  const [hovering, setHovering] = useState(false);
-
-  const handleMove = useCallback((e: React.MouseEvent) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setTilt({
-      x: ((y - rect.height / 2) / (rect.height / 2)) * -4,
-      y: ((x - rect.width / 2) / (rect.width / 2)) * 4,
-    });
-    setGlow({ x, y });
-  }, []);
+  const testimonials = useTestimonials();
+  if (testimonials.length === 0) return null;
 
   return (
-    <Section
-      aria-labelledby="testimonials-title"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
-    >
-      <SectionHeader
-        label="Colleagues"
-        title="Recommendations"
-        titleId="testimonials-title"
-        subtitle="Real LinkedIn recommendations from colleagues I've worked with."
-      />
-
-      {current ? (
-        <QuoteWrap>
-          <AmbientGlow />
-          <QuoteCard
-            ref={cardRef}
-            style={{
-              transform: hovering
-                ? `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
-                : 'rotateX(0) rotateY(0)',
-              transition: hovering
-                ? 'box-shadow 0.4s ease'
-                : 'all 0.5s ease',
-            }}
-            onMouseMove={handleMove}
-            onMouseEnter={() => setHovering(true)}
-            onMouseLeave={() => {
-              setHovering(false);
-              setTilt({ x: 0, y: 0 });
-            }}
-          >
-            <GlowOrb $x={glow.x} $y={glow.y} $visible={hovering} />
-            <AnimatePresence mode="wait">
-              <div key={current.id}>
-                <Quote
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.45 }}
-                >
-                  {current.quote}
-                </Quote>
-                <Author
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, delay: 0.1 }}
-                >
-                  <AuthorInfo>
-                    <h3>{current.author}</h3>
-                    <p>{current.position}</p>
-                    {current.context && <p>{current.context}</p>}
-                  </AuthorInfo>
-                  {current.linkedin && (
-                    <LinkedInLink
-                      href={current.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View on LinkedIn →
-                    </LinkedInLink>
-                  )}
-                </Author>
-              </div>
-            </AnimatePresence>
-          </QuoteCard>
-        </QuoteWrap>
-      ) : null}
-
-      {testimonials.length > 1 && (
-        <Dots role="tablist" aria-label="Recommendation navigation">
-          {testimonials.map((t, i) => (
-            <Dot
-              key={t.id}
-              $active={i === currentIndex}
-              onClick={() => setCurrentIndex(i)}
-              role="tab"
-              aria-selected={i === currentIndex}
-              aria-label={`Show recommendation from ${t.author}`}
-            />
-          ))}
-        </Dots>
-      )}
+    <Section aria-labelledby="testimonials-title">
+      <SectionHeader title="From colleagues" titleId="testimonials-title" />
+      <List>
+        {testimonials.map((t) => (
+          <Item key={t.id}>
+            <div>
+              <Pull>{t.highlight ?? t.quote}</Pull>
+              {t.highlight && (
+                <Full>
+                  <summary>Read the full recommendation</summary>
+                  <p>{t.quote}</p>
+                </Full>
+              )}
+            </div>
+            <Who>
+              <strong>{t.author}</strong>
+              {t.position}
+              {t.linkedin && (
+                <>
+                  <br />
+                  <a href={t.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn profile
+                  </a>
+                </>
+              )}
+            </Who>
+          </Item>
+        ))}
+      </List>
     </Section>
   );
 }

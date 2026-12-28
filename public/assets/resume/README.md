@@ -2,7 +2,7 @@
 
 `resume.pdf` is the latest CV served by the portfolio download button.
 
-**Source:** `HarshMehta (1).pdf` (updated Jun 2026)
+**Updated:** 28 Dec 2026
 
 **Endpoint:** `/assets/resume/resume.pdf`
 

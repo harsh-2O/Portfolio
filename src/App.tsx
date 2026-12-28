@@ -8,7 +8,6 @@ import { CommandPaletteProvider } from './context/CommandPaletteContext';
 import { LazyMotion, MotionConfig, domMax } from './lib/motion';
 import { useLenis } from './hooks/useLenis';
 import { useReducedMotion } from './hooks/useReducedMotion';
-import GrainOverlay from './components/atoms/GrainOverlay';
 import Home from './pages/Home';
 
 const CustomCursor = lazy(() => import('./components/atoms/CustomCursor'));
@@ -52,7 +51,6 @@ function App() {
                 <Home />
               </CommandPaletteProvider>
             </IntroProvider>
-            <GrainOverlay />
             <CursorGate />
           </MotionConfig>
         </LazyMotion>

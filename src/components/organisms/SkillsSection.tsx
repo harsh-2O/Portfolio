@@ -1,156 +1,185 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styled from '@emotion/styled';
-import { AnimatePresence, motion } from '../../lib/motion';
-import { fadeUp, panelIn, softSpring } from '../../motion/variants';
-import SectionHeader from '../molecules/SectionHeader';
-import FilterPills, { type FilterOption } from '../molecules/FilterPills';
-import SkillBars from '../molecules/SkillBars';
-import RadarChart from '../molecules/RadarChart';
 import { buildSkillGroups, type SkillGroup } from '../../data/skillGroups';
-import { sectionBand, sectionCentered } from '../../styles/layout';
+import { useActiveId } from '../../hooks/useActiveId';
+import { on } from '../../lib/events';
+import { SKILL_COLOR } from '../../world/colors';
+import { world } from '../../world/bridge';
+import { headingSection, sectionCentered } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionCentered};
-  ${sectionBand};
-`;
-
-const Stats = styled.dl`
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0 0 var(--section-inner-gap);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--border);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0 clamp(1rem, 3vw, 3rem);
+  padding-top: 0;
+  padding-bottom: 0;
 
-  ${media.sm} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-`;
-
-const Stat = styled.div`
-  padding: 0.9rem 1.1rem;
-  background: var(--background);
-
-  dt {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-
-  dd {
-    margin: 0.25rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    color: var(--text-primary);
-    font-variant-numeric: tabular-nums;
-  }
-`;
-
-const Panel = styled(motion.div)`
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
-  padding-top: var(--section-inner-gap);
-  border-top: 1px solid var(--border);
-
-  ${media.lg} {
+  ${media.md} {
     grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const RadarPane = styled.div`
-  min-width: 0;
+/* Holds the cut cable in view while the groups scroll past. */
+const Stage = styled.div`
+  position: sticky;
+  top: 0;
+  height: 100vh;
 
-  ${media.lg} {
-    max-width: 420px;
-    margin: 0 auto;
+  ${media.md} {
+    position: relative;
+    height: 92vw;
+    order: 1;
   }
 `;
 
-const Caption = styled.p`
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--text-faint);
+const Intro = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 78vh;
+
+  p {
+    max-width: 38ch;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+
+  ${media.md} {
+    min-height: 0;
+    padding: 2rem 0 3.5rem;
+  }
 `;
+
+const Title = styled.h2`
+  ${headingSection};
+`;
+
+const Groups = styled.div`
+  ${media.md} {
+    order: 2;
+  }
+`;
+
+const Group = styled.section`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 88vh;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-h2);
+    margin-bottom: 1.25rem;
+  }
+
+  ${media.md} {
+    min-height: 0;
+    padding-bottom: 3rem;
+  }
+`;
+
+const Swatch = styled.i<{ $color: string }>`
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 0.24rem solid ${({ $color }) => $color};
+  background: #e08a4a;
+`;
+
+const Chips = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.35rem;
+  margin-left: -0.1rem;
+`;
+
+const Chip = styled.button`
+  min-height: 2.6rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--transition-fast);
+
+  &[aria-pressed='true'] {
+    text-decoration-color: var(--accent);
+  }
+`;
+
+const Detail = styled.p`
+  min-height: 5.2em;
+  max-width: 46ch;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+`;
+
+const slug = (group: SkillGroup) => `skills-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
 export default function SkillsSection() {
   const groups = useMemo(() => buildSkillGroups(), []);
-  const [active, setActive] = useState<SkillGroup>(groups[0].group);
-  const current = groups.find((g) => g.group === active) ?? groups[0];
+  const ids = useMemo(() => ['skills-intro', ...groups.map((g) => slug(g.group))], [groups]);
+  const activeId = useActiveId(ids);
+  const [picked, setPicked] = useState<string | null>(null);
 
-  const stats = useMemo(() => {
-    const all = groups.flatMap((g) => g.skills);
-    const expert = all.filter((s) => s.level >= 85).length;
-    const meetsDemand = all.filter((s) => s.level >= s.demand).length;
-    return [
-      { label: 'Technologies', value: `${all.length}` },
-      { label: 'Groups', value: `${groups.length}` },
-      { label: 'At or above demand', value: `${meetsDemand}` },
-      { label: 'Expert level', value: `${expert}` },
-    ];
-  }, [groups]);
+  // On phones the cable sits above every group, so it stays fully lit there.
+  useEffect(() => {
+    const sideBySide = window.matchMedia('(min-width: 769px)').matches;
+    world.skillGroup = sideBySide ? (groups.find((g) => slug(g.group) === activeId)?.group ?? null) : null;
+  }, [activeId, groups]);
 
-  const options = useMemo<FilterOption<SkillGroup>[]>(
-    () => groups.map((g) => ({ value: g.group, label: g.group, count: g.skills.length })),
-    [groups],
-  );
+  useEffect(() => {
+    world.skill = picked;
+  }, [picked]);
+
+  useEffect(() => on('skill-picked', ({ name }) => setPicked(name)), []);
 
   return (
-    <Section
-      aria-labelledby="tech-title"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
-    >
-      <SectionHeader
-        label="Stack"
-        title="Tech Stack"
-        titleId="tech-title"
-        subtitle="Proficiency against 2026 industry demand. Select any skill for what it means in my work."
-      >
-        <FilterPills
-          options={options}
-          active={active}
-          onChange={setActive}
-          layoutId="skills-filter"
-          label="Skill groups"
-        />
-      </SectionHeader>
-
-      <Stats>
-        {stats.map((s) => (
-          <Stat key={s.label}>
-            <dt>{s.label}</dt>
-            <dd>{s.value}</dd>
-          </Stat>
-        ))}
-      </Stats>
-
-      <AnimatePresence mode="wait">
-        <Panel key={current.group} variants={panelIn} initial="hidden" animate="visible" exit="exit" layout transition={softSpring}>
-          <RadarPane>
-            <RadarChart skills={current.skills} />
-            <Caption>
-              {current.group} · avg {current.average}
-            </Caption>
-          </RadarPane>
-          <SkillBars skills={current.skills} startDelay={0.1} />
-        </Panel>
-      </AnimatePresence>
+    <Section aria-labelledby="tech-title">
+      <Groups>
+        <Intro id="skills-intro">
+          <Title id="tech-title">Skills</Title>
+          <p>Cut the cable and there are 44 conductors inside. The longer the strand, the better I know the tool.</p>
+        </Intro>
+        {groups.map(({ group, skills }) => {
+          const current = skills.find((s) => s.name === picked) ?? skills[0];
+          return (
+            <Group key={group} id={slug(group)} aria-label={group}>
+              <h3>
+                <Swatch $color={SKILL_COLOR[group]} aria-hidden="true" />
+                {group.split(' · ').join(', ')}
+              </h3>
+              <Chips>
+                {skills.map((s) => (
+                  <li key={s.name}>
+                    <Chip
+                      type="button"
+                      aria-pressed={s.name === current.name}
+                      onClick={() => setPicked(s.name)}
+                      onFocus={() => setPicked(s.name)}
+                      onPointerEnter={() => setPicked(s.name)}
+                    >
+                      {s.name}
+                    </Chip>
+                  </li>
+                ))}
+              </Chips>
+              <Detail>{current.description}</Detail>
+            </Group>
+          );
+        })}
+      </Groups>
+      <Stage data-loom="stage" aria-hidden="true" />
     </Section>
   );
 }

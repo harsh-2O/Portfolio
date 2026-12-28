@@ -19,19 +19,19 @@ export const GlobalStyles = css`
     --header-height: 60px;
     --text-nav: 1.125rem;
     --content-max: 100%;
-    --section-padding-x: clamp(1.25rem, 3vw, 2.5rem);
-    --section-padding-top: clamp(3rem, 5.5vw, 4.5rem);
+    --section-padding-x: clamp(1.4rem, 5vw, 7rem);
+    --section-padding-top: clamp(3rem, 8vw, 7rem);
     --section-padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
     --section-padding-y-md: clamp(2.5rem, 4vw, 3.25rem);
-    --section-header-space: clamp(1.5rem, 3vw, 2.5rem);
+    --section-header-space: clamp(2rem, 4vw, 3.5rem);
     --section-inner-gap: clamp(1.25rem, 2.5vw, 1.75rem);
     --section-gap: clamp(1.25rem, 2.5vw, 2rem);
     --block-gap: clamp(1rem, 2vw, 1.35rem);
     --footer-padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
     --footer-padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
-    --text-hero: clamp(2.75rem, calc(6vw + 1.75rem), 8.5rem);
-    --text-h1: clamp(1.875rem, calc(2.2vw + 1.35rem), 3.25rem);
-    --text-h2: clamp(1.375rem, calc(1.75vw + 1rem), 2.5rem);
+    --text-hero: clamp(4.25rem, 17.2vw, 21rem);
+    --text-h1: clamp(2.25rem, 1.2rem + 4.2vw, 5.25rem);
+    --text-h2: clamp(1.35rem, 1rem + 1.5vw, 2.4rem);
     --text-body: clamp(1rem, calc(0.55vw + 0.9rem), 1.1875rem);
     --text-small: clamp(0.875rem, calc(0.45vw + 0.8rem), 1rem);
   }
@@ -66,7 +66,7 @@ export const GlobalStyles = css`
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
     transition: background-color var(--transition), color var(--transition);
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -111,16 +111,18 @@ export const GlobalStyles = css`
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.1;
+    font-weight: 700;
+    font-stretch: 118%;
+    line-height: 1.05;
     letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   code,
   kbd,
   samp,
   pre {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
   }
 
   a {
@@ -242,7 +244,6 @@ export const GlobalStyles = css`
 
   @media (max-width: 1024px) {
     :root {
-      --text-hero: clamp(2.5rem, calc(5.5vw + 1.5rem), 3.5rem);
       --text-nav: 1rem;
     }
   }
@@ -250,11 +251,7 @@ export const GlobalStyles = css`
   @media (max-width: 768px) {
     :root {
       --header-height: calc(56px + env(safe-area-inset-top, 0px));
-      --text-hero: clamp(2.375rem, calc(7.5vw + 1.25rem), 3rem);
-      --text-h1: clamp(1.5rem, calc(4vw + 1rem), 2rem);
-      --text-h2: clamp(1.125rem, calc(2vw + 0.9rem), 1.5rem);
       --text-body: 1rem;
-      --section-padding-x: 1rem;
       --section-padding-top: clamp(2.5rem, 6vw, 3.25rem);
       --section-padding-bottom: clamp(2rem, 5vw, 2.75rem);
       --section-padding-y-md: clamp(2.25rem, 5vw, 3rem);
@@ -269,9 +266,6 @@ export const GlobalStyles = css`
 
   @media (max-width: 480px) {
     :root {
-      --text-hero: clamp(1.875rem, calc(8vw + 0.85rem), 2.25rem);
-      --text-h1: clamp(1.375rem, calc(5vw + 0.85rem), 1.75rem);
-      --section-padding-x: 0.875rem;
       --section-padding-top: 2.25rem;
       --section-padding-bottom: 2rem;
       --section-padding-y-md: 2rem;
@@ -284,21 +278,6 @@ export const GlobalStyles = css`
     }
   }
 
-  @media (min-width: 1536px) {
-    :root {
-      --section-padding-x: clamp(3rem, 5vw, 6rem);
-    }
-  }
 
-  @media (min-width: 1920px) {
-    :root {
-      --section-padding-x: clamp(4rem, 6vw, 8rem);
-    }
-  }
 
-  @media (min-width: 2560px) {
-    :root {
-      --section-padding-x: clamp(6rem, 8vw, 12rem);
-    }
-  }
 `;

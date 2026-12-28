@@ -7,12 +7,8 @@ export interface TimelineItem {
 }
 
 export interface ExperienceSectionData {
-  /** DOM id used by the resume rail, e.g. "resume-education". */
   id: string;
-  number: string;
   title: string;
-  /** Short label for the rail/tabs. */
-  shortTitle: string;
   items: TimelineItem[];
 }
 
@@ -58,6 +54,8 @@ export interface Project {
 export interface Testimonial {
   id: number;
   quote: string;
+  /** One sentence taken word for word from `quote`. */
+  highlight?: string;
   author: string;
   position: string;
   /** LinkedIn relationship context, e.g. "Managed Harsh directly · Jul 2025" */
@@ -85,4 +83,4 @@ export interface BlogPost {
   content: string[];
 }
 
-export type NavSection = 'home' | 'resume' | 'projects' | 'blog' | 'contact';
+export type NavSection = 'home' | 'resume' | 'projects' | 'skills' | 'blog' | 'contact';

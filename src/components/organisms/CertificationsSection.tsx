@@ -1,201 +1,70 @@
 import styled from '@emotion/styled';
-import { motion } from '../../lib/motion';
-import { fadeUp, staggerContainer, staggerItem } from '../../motion/variants';
 import SectionHeader from '../molecules/SectionHeader';
-import { certifications, type Certification } from '../../data/certifications';
-import { useTilt } from '../../hooks/useTilt';
+import { certifications } from '../../data/certifications';
 import { sectionCentered } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionCentered};
+  gap: 0;
 `;
 
-const Grid = styled(motion.ul)`
+const List = styled.ul`
   list-style: none;
+`;
+
+const Row = styled.a`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.2vw, 1rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) 6rem;
+  align-items: baseline;
+  gap: 0.2rem 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
 
-  @media (min-width: 1600px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  strong {
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
   }
 
-  ${media.lg} {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  span:last-of-type {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
-
-  ${media.sm} {
-    grid-template-columns: minmax(0, 1fr);
-  }
-`;
-
-const Cell = styled(motion.li)`
-  perspective: 900px;
-  min-width: 0;
-`;
-
-const Card = styled(motion.a)`
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.1rem 1.2rem 1.2rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: border-color var(--transition-fast);
 
   @media (hover: hover) {
-    &:hover {
-      border-color: var(--border-strong);
+    &:hover strong {
+      color: var(--accent-text);
+    }
+  }
+
+  ${media.md} {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    strong {
+      grid-column: 1 / -1;
     }
   }
 `;
 
-/** Soft specular sweep that follows the pointer across the card face. */
-const Specular = styled.span<{ $x: number; $y: number; $on: boolean }>`
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: ${({ $on }) => ($on ? 1 : 0)};
-  transition: opacity var(--transition);
-  background: radial-gradient(
-    420px circle at ${({ $x }) => $x}% ${({ $y }) => $y}%,
-    rgba(var(--text-rgb), 0.07),
-    transparent 45%
-  );
-`;
-
-const Head = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-`;
-
-const Issuer = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-`;
-
-const Verified = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-
-  svg {
-    width: 11px;
-    height: 11px;
-    stroke: currentColor;
-    stroke-width: 2;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-`;
-
-const Name = styled.span`
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-`;
-
-const Foot = styled.span`
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-`;
-
-const Action = styled.span`
-  color: var(--accent-text);
-`;
-
-function CertCard({ cert }: { cert: Certification }) {
-  const { ref, rotateX, rotateY, glow, active, onPointerMove, onPointerLeave } =
-    useTilt<HTMLAnchorElement>({ max: 6 });
-
-  return (
-    <Cell variants={staggerItem}>
-      <Card
-        ref={ref}
-        href={cert.credentialUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ rotateX, rotateY }}
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
-        data-cursor="Verify"
-      >
-        <Specular $x={glow.x} $y={glow.y} $on={active} aria-hidden="true" />
-        <Head>
-          <Issuer>{cert.issuer}</Issuer>
-          <Verified>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
-            Verified
-          </Verified>
-        </Head>
-        <Name>{cert.name}</Name>
-        <Foot>
-          <span>{cert.date}</span>
-          <Action aria-hidden="true">Credential →</Action>
-        </Foot>
-      </Card>
-    </Cell>
-  );
-}
-
 export default function CertificationsSection() {
   return (
-    <Section
-      aria-labelledby="certifications-title"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
-    >
-      <SectionHeader
-        label="Credentials"
-        title="Certifications"
-        titleId="certifications-title"
-        subtitle="Google Cloud, Anthropic via LinkedIn Learning, and Coursera coursework. Each card links to its credential."
-      />
-
-      <Grid variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+    <Section aria-labelledby="certifications-title">
+      <SectionHeader title="Certifications" titleId="certifications-title" />
+      <List>
         {certifications.map((cert) => (
-          <CertCard key={cert.id} cert={cert} />
+          <li key={cert.id}>
+            <Row href={cert.credentialUrl} target="_blank" rel="noopener noreferrer" data-cursor="Open">
+              <strong>{cert.name}</strong>
+              <span>{cert.issuer.split(' · ').join(', ')}</span>
+              <span>{cert.date}</span>
+            </Row>
+          </li>
         ))}
-      </Grid>
+      </List>
     </Section>
   );
 }

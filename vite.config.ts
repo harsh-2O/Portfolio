@@ -5,6 +5,7 @@ const has = (id: string, pkg: string) => id.includes(`/node_modules/${pkg}/`);
 
 export default defineConfig({
   plugins: [react()],
+  resolve: { dedupe: ['three'] },
   assetsInclude: ['**/*.jpg', '**/*.png', '**/*.jpeg', '**/*.webp'],
   build: {
     target: 'es2020',

@@ -1,6 +1,7 @@
 /**
  * Smooth scroll (Lenis) singleton plus the helpers every scroll consumer uses.
- * Under `prefers-reduced-motion` Lenis is never created and jumps are instant.
+ * Under `prefers-reduced-motion` jumps are instant and the glide is cut short. Lenis still runs:
+ * native scrolling moves the page before the 3D canvas can redraw, which tears the two apart.
  */
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -19,12 +20,14 @@ const MAX_CORRECTIONS = 3;
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Creates the Lenis instance. Returns a disposer. No-op under reduced motion. */
+/** Creates the Lenis instance. Returns a disposer. */
 export function initSmoothScroll(): () => void {
-  if (lenis || prefersReducedMotion()) return () => {};
+  if (lenis) return () => {};
   lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.1,
+    // Lenis's own reduced mode steps a wheel mouse in jumps, so the shorter glide is set here.
+    respectReducedMotion: false,
+    lerp: prefersReducedMotion() ? 0.3 : 0.1,
     smoothWheel: true,
     syncTouch: false,
     anchors: false,

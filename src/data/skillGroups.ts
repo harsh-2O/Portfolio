@@ -4,7 +4,7 @@ import { skillCategories, type Skill } from './skills';
 export const SKILL_GROUPS = [
   'Languages',
   'Systems · Cloud · Data',
-  'Quant & Trading',
+  'Modeling & Performance',
   'AI & Tooling',
 ] as const;
 
@@ -16,15 +16,15 @@ export type SkillGroup = (typeof SKILL_GROUPS)[number];
  * are never changed here — only where a skill is shown.
  */
 const OVERRIDES: Record<string, SkillGroup> = {
-  'Statistical Modeling': 'Quant & Trading',
-  'Time Series Analysis': 'Quant & Trading',
-  'Risk Modeling': 'Quant & Trading',
-  'Low-latency Systems': 'Quant & Trading',
+  'Statistical Modeling': 'Modeling & Performance',
+  'Time Series Analysis': 'Modeling & Performance',
+  'Risk Modeling': 'Modeling & Performance',
+  'Low-latency Systems': 'Modeling & Performance',
 };
 
 const CATEGORY_TO_GROUP: Record<string, SkillGroup> = {
   'Languages & Frameworks': 'Languages',
-  'AI / ML & Quant': 'AI & Tooling',
+  'AI / ML': 'AI & Tooling',
   'AI Dev Tools · 2026': 'AI & Tooling',
   'Systems, Cloud & Data': 'Systems · Cloud · Data',
 };

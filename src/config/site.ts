@@ -23,19 +23,11 @@ export const SOCIAL_LINKS = [
 
 /** Hero copy — every fact here also appears in the experience, skills or certification data. */
 export const HERO = {
-  role: 'Quant Tools Developer',
-  lede:
-    'Building trading systems, market data infrastructure, and AI-powered tooling across 12 global exchanges at Graviton Research Capital.',
+  lede: 'Software engineer. I build data infrastructure, backend systems and AI tooling that other engineers rely on.',
 } as const;
 
 /** Status chip — edit here. Add an optional `next` to render "now → next". */
 export const STATUS: { label: string; now: string; next?: string } = {
   label: 'Currently',
-  now: 'Graviton Research · Gurugram',
+  now: 'Surat, India',
 };
-
-export const HERO_FACTS = [
-  { key: 'Exchanges', value: '12' },
-  { key: 'Stack', value: 'C++ · Python · Go' },
-  { key: 'Focus', value: 'Market data · PnL · Alpha frameworks' },
-] as const;

@@ -30,7 +30,7 @@ const Overlay = styled(motion.div)`
   }
 `;
 
-const Article = styled(motion.article)`
+const Article = styled(motion.div)`
   position: relative;
   width: min(760px, 100%);
   max-height: min(88vh, 960px);
@@ -74,10 +74,7 @@ const Meta = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--text-faint);
   padding-right: 3rem;
 `;
@@ -127,11 +124,8 @@ const Takeaways = styled.ul`
 `;
 
 const TakeawayLabel = styled.h3`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-text);
   margin-bottom: 0.25rem;
 `;
@@ -182,8 +176,7 @@ const Tags = styled.ul`
 `;
 
 const Tag = styled.li`
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   padding: 0.22rem 0.5rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
@@ -227,7 +220,7 @@ function renderInline(text: string) {
 }
 
 export default function BlogModal({ post, onClose }: BlogModalProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);

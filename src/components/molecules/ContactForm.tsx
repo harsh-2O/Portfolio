@@ -101,9 +101,7 @@ const Underline = styled.span`
 
 const Error = styled(motion.p)`
   margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
   color: var(--accent-text);
 `;
 
@@ -142,9 +140,7 @@ const Submit = styled(motion.button)<{ $sent: boolean }>`
 `;
 
 const Aside = styled.p`
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
   color: var(--text-faint);
 `;
 

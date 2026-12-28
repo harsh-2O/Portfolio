@@ -2,36 +2,14 @@ import type { ExperienceSectionData } from '../types';
 
 export const experienceSections: ExperienceSectionData[] = [
   {
-    id: 'resume-education',
-    number: '01',
-    title: 'Education',
-    shortTitle: 'Education',
-    items: [
-      {
-        title: 'B.Tech. in Computer Science & Engineering',
-        subtitle: 'Indian Institute of Information Technology, Vadodara',
-        date: 'Jul 2020 – Jun 2024',
-        gpa: 'CGPA: 8.37/10',
-      },
-    ],
-  },
-  {
     id: 'resume-experience',
-    number: '02',
     title: 'Experience',
-    shortTitle: 'Experience',
     items: [
       {
-        title: 'Quant Tools Developer',
+        title: 'Application Reliability Engineer',
         subtitle: 'Graviton Research Capital LLP',
-        date: 'Aug 2025 – Present',
-        bullets: [
-          'Own market data infrastructure and exchange integrations across 12 global exchanges (primary owner for 9), ensuring high-availability, low-latency pipelines.',
-          'Engineered automation for exchange configs, symbol mappings, and monitoring workflows — minimizing manual intervention.',
-          'Validated tick-level market data, corporate actions, and instrument mappings across quantitative trading pipelines.',
-          'Enhanced PnL systems and C++ alpha frameworks, accelerating strategy validation and research-to-production latency.',
-          'Led exchange onboarding initiatives, coordinating with quant researchers and engineering teams.',
-        ],
+        date: 'Aug 2025 – Dec 2026',
+        bullets: ['Software reliability engineering. The details of this work are confidential.'],
       },
       {
         title: 'Software Engineer',
@@ -77,10 +55,20 @@ export const experienceSections: ExperienceSectionData[] = [
     ],
   },
   {
+    id: 'resume-education',
+    title: 'Education',
+    items: [
+      {
+        title: 'B.Tech. in Computer Science & Engineering',
+        subtitle: 'Indian Institute of Information Technology, Vadodara',
+        date: 'Jul 2020 – Jun 2024',
+        gpa: 'CGPA: 8.37/10',
+      },
+    ],
+  },
+  {
     id: 'resume-achievements',
-    number: '03',
     title: 'Achievements & Leadership',
-    shortTitle: 'Achievements',
     items: [
       {
         title: 'IMPACT Hackathon — Runner-Up',

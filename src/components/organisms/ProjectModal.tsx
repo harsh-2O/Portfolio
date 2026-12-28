@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import styled from '@emotion/styled';
 import { AnimatePresence, motion } from '../../lib/motion';
-import { overlayFade, softSpring, transitions } from '../../motion/variants';
+import { overlayFade, panelIn, transitions } from '../../motion/variants';
 import { hideScrollbar } from '../../styles/hideScrollbar';
 import { media } from '../../styles/mixins';
 import type { Project } from '../../types';
@@ -29,7 +29,7 @@ const Overlay = styled(motion.div)`
   }
 `;
 
-const Detail = styled(motion.article)`
+const Detail = styled(motion.div)`
   position: relative;
   width: min(880px, 100%);
   max-height: min(86vh, 900px);
@@ -65,10 +65,7 @@ const Eyebrow = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
   color: var(--text-faint);
   padding-right: 2.5rem;
 `;
@@ -142,16 +139,12 @@ const Metric = styled.div`
   min-width: 0;
 
   dt {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.82rem;
     color: var(--text-faint);
   }
 
   dd {
     margin: 0.3rem 0 0;
-    font-family: var(--font-mono);
     font-size: clamp(1rem, 1.2vw, 1.25rem);
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -180,11 +173,8 @@ const Block = styled.section`
 `;
 
 const BlockLabel = styled.h3`
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-text);
   padding-top: 0.25em;
 `;
@@ -228,8 +218,7 @@ const Tags = styled.ul`
 `;
 
 const Tag = styled.li`
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   padding: 0.25rem 0.55rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border);
@@ -267,7 +256,7 @@ const Close = styled.button`
 `;
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
 
@@ -315,8 +304,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         <Overlay variants={overlayFade} initial="hidden" animate="visible" exit="exit" onClick={onClose}>
           <Detail
             ref={ref}
-            layoutId={`project-${project.id}`}
-            transition={softSpring}
+            variants={panelIn}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}

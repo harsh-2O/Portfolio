@@ -76,8 +76,7 @@ const Label = styled.span`
 
 const Count = styled.span<{ $active: boolean }>`
   position: relative;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   color: ${({ $active }) => ($active ? 'var(--accent-text)' : 'var(--text-faint)')};
 `;

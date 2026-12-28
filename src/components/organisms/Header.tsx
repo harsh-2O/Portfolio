@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import styled from '@emotion/styled';
-import { motion, useScroll } from '../../lib/motion';
+import { motion } from '../../lib/motion';
 import ThemeToggle from '../atoms/ThemeToggle';
 import { useCommandPalette } from '../../context/CommandPaletteContext';
 import { navIndicator } from '../../motion/variants';
@@ -16,9 +16,15 @@ interface HeaderProps {
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
 
+/* The bar itself is invisible: three islands float over the cables. */
+const island = `
+  background: var(--header-bg);
+  border-radius: var(--radius-pill);
+`;
+
 /* ── Bar ─────────────────────────────────────────────────────────── */
 
-const Bar = styled.header<{ $scrolled: boolean }>`
+const Bar = styled.header`
   position: fixed;
   top: 0;
   left: 0;
@@ -31,25 +37,15 @@ const Bar = styled.header<{ $scrolled: boolean }>`
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  background: ${({ $scrolled }) => ($scrolled ? 'var(--header-bg)' : 'transparent')};
-  border-bottom: 1px solid ${({ $scrolled }) => ($scrolled ? 'var(--border)' : 'transparent')};
-  transition: background-color var(--transition), border-color var(--transition);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr auto;
-    background: var(--header-bg);
-    border-bottom-color: var(--border);
   }
-`;
-
-const Progress = styled(motion.div)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: 0 50%;
 `;
 
 /* ── Logo ────────────────────────────────────────────────────────── */
@@ -59,8 +55,10 @@ const Logo = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0;
-  min-height: 44px;
+  ${island}
+  padding: 0 1rem;
+  margin-left: -1rem;
+  min-height: 42px;
   max-width: 55vw;
   white-space: nowrap;
 `;
@@ -73,23 +71,7 @@ const LogoName = styled.span`
   color: var(--text-primary);
 `;
 
-const LogoTag = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  padding: 0.18rem 0.4rem;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--accent-line);
-
-  @media (max-width: 480px) {
-    display: none;
-  }
-`;
-
-/* ── Pill nav ────────────────────────────────────────────────────── */
+/* ── Nav ────────────────────────────────────────────────────── */
 
 const Nav = styled.nav`
   justify-self: center;
@@ -104,10 +86,8 @@ const List = styled.ul`
   align-items: center;
   gap: 2px;
   list-style: none;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 4px;
+  ${island}
 `;
 
 const NavButton = styled.button<{ $active: boolean }>`
@@ -118,18 +98,10 @@ const NavButton = styled.button<{ $active: boolean }>`
   height: 34px;
   padding: 0 0.9rem;
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: ${({ $active }) => ($active ? 'var(--text-primary)' : 'var(--text-muted)')};
+  color: ${({ $active }) => ($active ? 'var(--ink-text)' : 'var(--text-primary)')};
   transition: color var(--transition-fast);
-
-  @media (hover: hover) {
-    &:hover {
-      color: var(--text-primary);
-    }
-  }
 `;
 
 const NavLabel = styled.span`
@@ -141,24 +113,16 @@ const ActivePill = styled(motion.span)`
   position: absolute;
   inset: 0;
   border-radius: var(--radius-pill);
-  background: var(--accent-subtle);
-  border: 1px solid var(--accent-line);
-`;
-
-const Index = styled.span<{ $active: boolean }>`
-  position: relative;
-  z-index: 1;
-  font-size: 0.6rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: ${({ $active }) => ($active ? 'var(--accent-text)' : 'var(--text-faint)')};
-  transition: color var(--transition-fast);
+  background: var(--ink);
 `;
 
 /* ── Right slot ──────────────────────────────────────────────────── */
 
 const Right = styled.div`
   justify-self: end;
+  ${island}
+  padding: 0 0.35rem;
+  margin-right: -0.75rem;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -200,8 +164,7 @@ const PaletteButton = styled.button`
 `;
 
 const Kbd = styled.kbd`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 500;
   line-height: 1;
   padding: 0.28rem 0.4rem;
@@ -209,9 +172,8 @@ const Kbd = styled.kbd`
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
-  letter-spacing: 0.04em;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1024px) {
     display: none;
   }
 `;
@@ -281,18 +243,6 @@ const MobileNav = styled.nav<{ $open: boolean }>`
   }
 `;
 
-const MobileLabel = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 0.5rem;
-`;
-
 const MobileLink = styled.button<{ $active: boolean }>`
   display: flex;
   align-items: center;
@@ -311,16 +261,7 @@ const MobileLink = styled.button<{ $active: boolean }>`
 /* ── Component ───────────────────────────────────────────────────── */
 
 export default function Header({ activeSection, isMenuOpen, onMenuToggle }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
   const { open: openPalette } = useCommandPalette();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -342,9 +283,7 @@ export default function Header({ activeSection, isMenuOpen, onMenuToggle }: Head
 
   return (
     <>
-      <Bar $scrolled={scrolled}>
-        <Progress style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-
+      <Bar>
         <Logo
           type="button"
           onClick={() => navigate('main-section')}
@@ -352,7 +291,6 @@ export default function Header({ activeSection, isMenuOpen, onMenuToggle }: Head
           data-cursor="Top"
         >
           <LogoName>Harsh Mehta</LogoName>
-          <LogoTag aria-hidden="true">Dev</LogoTag>
         </Logo>
 
         <Nav aria-label="Primary">
@@ -368,9 +306,6 @@ export default function Header({ activeSection, isMenuOpen, onMenuToggle }: Head
                     onClick={() => navigate(item.targetId)}
                   >
                     {active && <ActivePill layoutId="nav-active-pill" transition={navIndicator} />}
-                    <Index $active={active}>
-                      {item.index}
-                    </Index>
                     <NavLabel>{item.label}</NavLabel>
                   </NavButton>
                 </li>
@@ -423,7 +358,6 @@ export default function Header({ activeSection, isMenuOpen, onMenuToggle }: Head
         inert={!isMenuOpen}
         data-lenis-prevent
       >
-        <MobileLabel>Navigation</MobileLabel>
         {NAV_ITEMS.map((item) => {
           const active = activeSection === item.section;
           return (
@@ -434,7 +368,6 @@ export default function Header({ activeSection, isMenuOpen, onMenuToggle }: Head
               aria-current={active ? 'true' : undefined}
               onClick={() => navigate(item.targetId)}
             >
-              <Index $active={active}>{item.index}</Index>
               {item.label}
             </MobileLink>
           );

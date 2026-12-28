@@ -1,33 +1,19 @@
 import styled from '@emotion/styled';
-import { motion } from '../../lib/motion';
-import { fadeUp, transitions } from '../../motion/variants';
 import ContactForm from '../molecules/ContactForm';
 import CopyChip from '../atoms/CopyChip';
 import { CONTACT, SOCIAL_LINKS } from '../../config/site';
-import { sectionContainer } from '../../styles/layout';
+import { headingSection, sectionContainer } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
-const HEADLINE = "Let's build something precise.";
-
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionContainer};
-  padding-top: var(--footer-padding-top);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
+  padding-top: var(--section-padding-top);
 `;
 
 const Headline = styled.h2`
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 6vw, 5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  color: var(--text-primary);
-  max-width: 18ch;
-`;
-
-const Word = styled(motion.span)`
-  display: inline-block;
-  white-space: pre;
+  ${headingSection};
+  font-size: clamp(2.5rem, 1rem + 6.6vw, 8rem);
+  max-width: 12ch;
 `;
 
 const Layout = styled.div`
@@ -35,7 +21,7 @@ const Layout = styled.div`
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
 
   ${media.lg} {
     grid-template-columns: minmax(0, 1fr);
@@ -55,21 +41,6 @@ const Lede = styled.p`
   line-height: 1.65;
   color: var(--text-muted);
   max-width: 36ch;
-`;
-
-const Direct = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-`;
-
-const DirectLabel = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-faint);
 `;
 
 const Chips = styled.div`
@@ -94,16 +65,6 @@ const SocialLink = styled.a`
   color: var(--text-muted);
   transition: color var(--transition-fast);
 
-  svg {
-    width: 11px;
-    height: 11px;
-    stroke: currentColor;
-    stroke-width: 1.9;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   @media (hover: hover) {
     &:hover {
       color: var(--text-primary);
@@ -111,51 +72,61 @@ const SocialLink = styled.a`
   }
 `;
 
+/* The last cable plugs in here once the page has been scrolled to its end. */
+const Finish = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(200px, 34vh, 340px);
+
+  span {
+    position: absolute;
+    left: 46%;
+  }
+
+  p {
+    margin-left: calc(46% + 17rem);
+    font-size: var(--text-h2);
+    font-weight: 650;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  ${media.md} {
+    height: 190px;
+
+    span {
+      left: 26%;
+    }
+
+    p {
+      margin-left: calc(26% + 9.2rem);
+      font-size: 1.15rem;
+    }
+  }
+`;
+
 export default function ContactSection() {
   return (
-    <Section
-      aria-labelledby="contact-title"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
-    >
-      <Headline id="contact-title">
-        {HEADLINE.split(' ').map((word, i) => (
-          <Word
-            key={`${word}-${i}`}
-            whileHover={{ y: -6 }}
-            transition={transitions.base}
-          >
-            {word}
-            {i < HEADLINE.split(' ').length - 1 ? ' ' : ''}
-          </Word>
-        ))}
-      </Headline>
+    <Section aria-labelledby="contact-title">
+      <Headline id="contact-title">Let&apos;s build something precise.</Headline>
 
       <Layout>
         <Side>
           <Lede>
-            Open to quant infrastructure, low-latency systems and applied AI work. Tell me what you
-            are building and I will reply from Gurugram.
+            Working on a system that needs untangling, or have a question about something here? Write to me and I will
+            reply from Surat.
           </Lede>
-
-          <Direct>
-            <DirectLabel>Direct</DirectLabel>
-            <Chips>
-              <CopyChip value={CONTACT.email} label="Email address" />
-              <CopyChip value={CONTACT.phone} label="Phone number" />
-            </Chips>
-          </Direct>
-
+          <Chips>
+            <CopyChip value={CONTACT.email} label="Email address" />
+            <CopyChip value={CONTACT.phone} label="Phone number" />
+          </Chips>
           <Socials>
             {SOCIAL_LINKS.map((link) => (
               <li key={link.label}>
                 <SocialLink href={link.href} target="_blank" rel="noopener noreferrer" data-cursor="Open">
                   {link.label}
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 17L17 7M9 7h8v8" />
-                  </svg>
                 </SocialLink>
               </li>
             ))}
@@ -164,6 +135,11 @@ export default function ContactSection() {
 
         <ContactForm />
       </Layout>
+
+      <Finish>
+        <span data-loom="socket" aria-hidden="true" />
+        <p>End of the line.</p>
+      </Finish>
     </Section>
   );
 }

@@ -85,8 +85,7 @@ const Input = styled.input`
 `;
 
 const Kbd = styled.kbd`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 500;
   line-height: 1;
   padding: 0.28rem 0.4rem;
@@ -95,7 +94,6 @@ const Kbd = styled.kbd`
   background: var(--surface-sunken);
   color: var(--text-muted);
   text-transform: lowercase;
-  letter-spacing: 0.02em;
 `;
 
 const List = styled.ul`
@@ -109,11 +107,8 @@ const List = styled.ul`
 `;
 
 const GroupLabel = styled.li`
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-faint);
   padding: 0.7rem 0.75rem 0.35rem;
 `;
@@ -141,8 +136,7 @@ const Option = styled.li<{ $active: boolean }>`
 `;
 
 const Hint = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -163,10 +157,8 @@ const FooterRow = styled.div`
   gap: 1.25rem;
   padding: 0.6rem 1rem;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
 
   span {
     display: inline-flex;

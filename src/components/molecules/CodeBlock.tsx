@@ -31,9 +31,8 @@ const Bar = styled.div`
 `;
 
 const Name = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
   color: rgba(242, 237, 230, 0.62);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -48,11 +47,9 @@ const Right = styled.div`
 `;
 
 const Tag = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   padding: 0.2rem 0.4rem;
   border-radius: var(--radius-xs);
   border: 1px solid rgba(242, 237, 230, 0.16);
@@ -67,11 +64,9 @@ const CopyButton = styled.button`
   padding: 0 0.55rem;
   border-radius: var(--radius-xs);
   border: 1px solid rgba(242, 237, 230, 0.16);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: rgba(242, 237, 230, 0.8);
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 
@@ -118,8 +113,8 @@ const Pre = styled.pre`
   grid-template-columns: auto minmax(0, 1fr);
   margin: 0;
   padding: 0.75rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
   line-height: 1.65;
   tab-size: 2;
 `;

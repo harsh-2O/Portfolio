@@ -23,9 +23,8 @@ const Chip = styled.button<{ $copied: boolean }>`
   padding: 0 0.85rem 0 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid ${({ $copied }) => ($copied ? 'var(--accent-line)' : 'var(--border)')};
-  background: ${({ $copied }) => ($copied ? 'var(--accent-subtle)' : 'transparent')};
+  background: ${({ $copied }) => ($copied ? 'var(--accent-subtle)' : 'var(--background)')};
   color: var(--text-primary);
-  font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: -0.01em;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
@@ -65,10 +64,8 @@ const IconSlot = styled.span`
 const Micro = styled(motion.span)`
   overflow: hidden;
   white-space: nowrap;
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-text);
 `;
 

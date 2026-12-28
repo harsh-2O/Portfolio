@@ -62,7 +62,7 @@ Pages live in `src/pages/` and wire templates + organisms together.
 | `MarqueeBanner` | Scrolling skills strip |
 | `TestimonialsSection` | Recommendation carousel |
 | `ContactSection` | Hover-lift headline, copy chips, socials and the form |
-| `FooterSection` | Live Gurugram clock, year, build credits, back to top |
+| `FooterSection` | Live Surat clock, year, build credits, back to top |
 
 ## Templates
 

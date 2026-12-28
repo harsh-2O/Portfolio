@@ -1,20 +1,20 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { AnimatePresence, motion } from '../../lib/motion';
-import { fadeUp, softSpring, transitions } from '../../motion/variants';
+import { softSpring, transitions } from '../../motion/variants';
 import SectionHeader from '../molecules/SectionHeader';
 import FilterPills, { type FilterOption } from '../molecules/FilterPills';
 import CodeBlock from '../molecules/CodeBlock';
 import { workflowCards, WORKFLOW_GROUPS, type WorkflowCard, type WorkflowGroup } from '../../data/devWorkflow';
 import { useDismissable } from '../../hooks/useDismissable';
-import { sectionBand, sectionCentered } from '../../styles/layout';
+import { sectionCentered } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
 type Filter = 'All' | WorkflowGroup;
 
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionCentered};
-  ${sectionBand};
+  gap: 0;
 `;
 
 const Grid = styled(motion.ul)`
@@ -76,15 +76,6 @@ const Head = styled.div`
   width: 100%;
 `;
 
-const Index = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent-text);
-  font-variant-numeric: tabular-nums;
-`;
-
 const Title = styled.h3`
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -111,9 +102,7 @@ const Chevron = styled(motion.span)`
 `;
 
 const Path = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.02em;
+  font-size: 0.82rem;
   color: var(--text-faint);
   overflow-wrap: anywhere;
 `;
@@ -159,11 +148,8 @@ const Item = styled.div`
   line-height: 1.5;
 
   dt {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--text-faint);
   }
 
@@ -187,12 +173,11 @@ const Empty = styled.p`
 
 interface CardPanelProps {
   card: WorkflowCard;
-  index: number;
   isOpen: boolean;
   onToggle: (id: string) => void;
 }
 
-function CardPanel({ card, index, isOpen, onToggle }: CardPanelProps) {
+function CardPanel({ card, isOpen, onToggle }: CardPanelProps) {
   const bodyId = `workflow-${card.id}-body`;
 
   return (
@@ -206,7 +191,6 @@ function CardPanel({ card, index, isOpen, onToggle }: CardPanelProps) {
           data-cursor={isOpen ? 'Close' : 'Open'}
         >
           <Head>
-            <Index aria-hidden="true">{String(index + 1).padStart(2, '0')}</Index>
             <Title>{card.title}</Title>
             <Chevron animate={{ rotate: isOpen ? 180 : 0 }} transition={transitions.fast} aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -289,16 +273,11 @@ export default function DevWorkflowSection() {
   return (
     <Section
       aria-labelledby="workflow-title"
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
     >
       <SectionHeader
-        label="Workflow"
-        title="Dev Workflow"
+        title="Working with agents"
         titleId="workflow-title"
-        subtitle="How I actually work with AI agents: the rules, servers, skills and patterns. Open any card for the real config."
+        subtitle="The rules, servers, skills and patterns I use every day. Open a card for the real config."
       >
         <FilterPills
           options={options}
@@ -315,7 +294,6 @@ export default function DevWorkflowSection() {
             <CardPanel
               key={card.id}
               card={card}
-              index={workflowCards.indexOf(card)}
               isOpen={openId === card.id}
               onToggle={toggle}
             />

@@ -1,20 +1,18 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
-import { motion } from '../../lib/motion';
-import { fadeUp } from '../../motion/variants';
 import SectionHeader from '../molecules/SectionHeader';
 import BlogRow from '../molecules/BlogRow';
 import { blogPosts } from '../../data/blog';
 import { on } from '../../lib/events';
 import { lockScroll, unlockScroll } from '../../lib/scroll';
-import { sectionBand, sectionCentered } from '../../styles/layout';
+import { sectionCentered } from '../../styles/layout';
 import type { BlogPost } from '../../types';
 
 const BlogModal = lazy(() => import('./BlogModal'));
 
-const Section = styled(motion.section)`
+const Section = styled.section`
   ${sectionCentered};
-  ${sectionBand};
+  gap: 0;
 `;
 
 const List = styled.ul`
@@ -48,21 +46,16 @@ export default function BlogSection() {
     <>
       <Section
         aria-labelledby="blog-title"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
       >
         <SectionHeader
-          label="Writing"
-          title="Blog"
+          title="Writing"
           titleId="blog-title"
-          subtitle="Field notes on quant infrastructure, retrieval systems and agentic tooling."
+          subtitle="Notes on retrieval systems and agent tooling."
         />
 
         <List>
-          {blogPosts.map((post, i) => (
-            <BlogRow key={post.id} post={post} index={i} onOpen={open} />
+          {blogPosts.map((post) => (
+            <BlogRow key={post.id} post={post} onOpen={open} />
           ))}
         </List>
       </Section>

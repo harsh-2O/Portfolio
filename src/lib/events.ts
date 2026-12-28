@@ -10,16 +10,22 @@ interface EventMap {
   'open-project': { id: number };
   'open-blog': { id: number };
   'open-palette': undefined;
+  /** The pointer reached a conductor of the 3D cable. */
+  'skill-picked': { name: string };
 }
 
 type EventName = keyof EventMap;
 
 const STICKY: ReadonlySet<EventName> = new Set(['open-project', 'open-blog']);
+/** Once emitted these stay true: every later subscriber is told at once. */
+const LATCHED: ReadonlySet<EventName> = new Set(['mount-all']);
+const latched = new Set<EventName>();
 const pending = new Map<EventName, unknown>();
 const prefix = 'portfolio:';
 
 export function emit<K extends EventName>(name: K, detail?: EventMap[K]): void {
   if (STICKY.has(name)) pending.set(name, detail);
+  if (LATCHED.has(name)) latched.add(name);
   window.dispatchEvent(new CustomEvent(prefix + name, { detail }));
 }
 
@@ -32,6 +38,8 @@ export function on<K extends EventName>(
     handler((e as CustomEvent<EventMap[K]>).detail);
   };
   window.addEventListener(prefix + name, listener);
+
+  if (latched.has(name)) handler(undefined as EventMap[K]);
 
   if (pending.has(name)) {
     const detail = pending.get(name) as EventMap[K];

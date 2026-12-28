@@ -17,9 +17,7 @@ const Chip = styled.div`
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
   color: var(--text-muted);
 `;
 
@@ -49,7 +47,6 @@ const Dot = styled.span`
 `;
 
 const Label = styled.span`
-  text-transform: uppercase;
   color: var(--text-faint);
 `;
 

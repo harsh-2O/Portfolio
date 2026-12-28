@@ -5,7 +5,7 @@ import { sectionContainer } from '../../styles/layout';
 import { media } from '../../styles/mixins';
 
 const TIME_ZONE = 'Asia/Kolkata';
-const PLACE = 'Gurugram';
+const PLACE = 'Surat';
 
 const Footer = styled.footer`
   ${sectionContainer};
@@ -16,10 +16,7 @@ const Footer = styled.footer`
   gap: 1rem 2rem;
   padding-top: 1.5rem;
   padding-bottom: max(var(--footer-padding-bottom), env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
   color: var(--text-faint);
 
   ${media.sm} {
@@ -56,11 +53,8 @@ const Top = styled.button`
   align-items: center;
   gap: 0.45rem;
   min-height: 44px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
   transition: color var(--transition-fast);
 
@@ -88,7 +82,6 @@ export default function FooterSection() {
     <Footer>
       <Group>
         <span>&copy; {new Date().getFullYear()} Harsh Mehta</span>
-        <span>Built with React · Vite · framer-motion</span>
       </Group>
 
       <Group>

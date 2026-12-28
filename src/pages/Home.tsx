@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import Header from '../components/organisms/Header';
 import HeroSection from '../components/organisms/HeroSection';
+import StatementSection from '../components/organisms/StatementSection';
 import SectionFallback from '../components/atoms/SectionFallback';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { SECTION_SPECS } from '../data/navigation';
@@ -12,7 +13,6 @@ const BelowFold = lazy(() => import('../components/templates/BelowFold'));
 const Page = styled.div`
   width: 100%;
   max-width: 100%;
-  background: var(--background);
   color: var(--text-primary);
   overflow-x: clip;
 `;
@@ -48,6 +48,7 @@ export default function Home() {
       <Header activeSection={activeSection} isMenuOpen={isMenuOpen} onMenuToggle={setIsMenuOpen} />
       <main id="main">
         <HeroSection />
+        <StatementSection />
         {showBelowFold ? (
           <Suspense fallback={<SectionFallback minHeight={480} />}>
             <BelowFold />

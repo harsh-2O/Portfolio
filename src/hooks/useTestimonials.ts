@@ -17,15 +17,12 @@ function isValidTestimonials(data: unknown): data is Testimonial[] {
   );
 }
 
-const TESTIMONIAL_INTERVAL_MS = 15_000;
-
 /**
- * Fetches testimonials with response validation and auto-rotates the carousel.
+ * Fetches testimonials with response validation.
  * Defers fetch via requestIdleCallback to keep initial paint fast.
  */
 export function useTestimonials() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,15 +55,5 @@ export function useTestimonials() {
     return () => controller.abort();
   }, []);
 
-  useEffect(() => {
-    if (testimonials.length === 0) return;
-
-    const id = setInterval(() => {
-      setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
-    }, TESTIMONIAL_INTERVAL_MS);
-
-    return () => clearInterval(id);
-  }, [testimonials]);
-
-  return { testimonials, currentIndex, setCurrentIndex };
+  return testimonials;
 }
