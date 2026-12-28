@@ -96,8 +96,8 @@ export const experienceSections: ExperienceSectionData[] = [
       },
       {
         title: 'Tech Lead, Internship Program',
-        subtitle: 'IIIT Vadodara',
-        date: '2022 – 2023',
+        subtitle: 'Searce Inc.',
+        date: '2024 – 2025',
         bullets: [
           'Mentored interns and drove delivery of 5+ projects across full-stack and cloud-native stacks.',
         ],
