@@ -73,9 +73,8 @@ Pages live in `src/pages/` and wire templates + organisms together.
 ## Import examples
 
 ```tsx
-import { SectionHeader } from '../components/molecules';
-import { HeroSection, ProjectsSection } from '../components/organisms';
-import { BelowFold } from '../components/templates';
+import SectionHeader from '../components/molecules/SectionHeader';
+import HeroSection from '../components/organisms/HeroSection';
 ```
 
 ## Cross-cutting modules

@@ -94,7 +94,7 @@ alwaysApply: true
     description:
       'Reusable SKILL.md packs that agents follow instead of improvising. Cuts token waste 30–50% versus unguided prompting.',
     items: [
-      { label: 'superdev', value: 'Team simulation — PM, TL, Engineer, QA roles inline' },
+      { label: 'superdev', value: 'Team simulation: PM, TL, Engineer, QA roles inline' },
       { label: 'digest', value: 'Slack daily/weekly digest with priority tables' },
       { label: 'split-pr', value: 'Split large branches into small reviewable PRs' },
       { label: 'loop', value: 'Run any skill on a recurring interval' },
@@ -109,9 +109,9 @@ description: Review a diff for security, performance and scope.
 ---
 
 Review this diff for:
-1. Security — secrets, injection, auth bypass
-2. Performance — N+1 queries, unnecessary re-renders
-3. Scope — only touch files already in the PR
+1. Security: secrets, injection, auth bypass
+2. Performance: N+1 queries, unnecessary re-renders
+3. Scope: only touch files already in the PR
 
 Output one line per finding, most severe first:
   critical · warning · info`,
@@ -123,7 +123,7 @@ Output one line per finding, most severe first:
     subtitle: 'When to use which LLM',
     group: 'Patterns',
     description:
-      'Match the model to the task — depth versus speed versus cost. No single model wins everything.',
+      'Match the model to the task: depth, speed or cost. No single model wins everything.',
     items: [
       { label: 'Claude', value: 'Multi-file refactors, architecture, long context' },
       { label: 'GPT-4o', value: 'Fast iterations, vision/UI review, batch tasks' },
@@ -157,7 +157,7 @@ Cross-model sanity check      ->  Gemini`,
     snippet: {
       language: 'bash',
       fileName: 'batching.sh',
-      code: `# One message, three independent reads — not three round trips.
+      code: `# One message, three independent reads, not three round trips.
 cat src/config/site.ts
 grep -rn "useScroll" src/
 git log --oneline -10

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { createCableMaterials, createPrintTexture, createUniforms } from './cableMaterial';
-import { PX, RINGS, type Anchors, type Cable, type Paths } from './paths';
+import { PX, RINGS, seatedBy, type Anchors, type Cable, type Paths } from './paths';
 import { world } from './bridge';
 import { scrollState } from './scrollState';
 
@@ -133,6 +133,7 @@ export default function Loom({ anchors, cables, paths, radialSegments, still, sh
     const dt = Math.min(delta, 0.05);
     const u = uniforms;
     const { y, viewport } = scrollState;
+    const atEnd = y + window.innerHeight >= anchors.docHeight - 80;
     if (!still) u.uTime.value += dt;
     u.uSway.value = still ? 0 : 1;
 
@@ -155,18 +156,24 @@ export default function Loom({ anchors, cables, paths, radialSegments, still, sh
 
     cables.forEach((cable, i) => {
       let plugged = 1;
+      let scrubbed = 1;
       let heat = cable.kind === 'spare' ? 0.12 : 0.3;
       if (cable.kind === 'core') {
-        if (anchors.socket) plugged = scrollState.atEnd ? 1 : 0;
-        heat = scrollState.atEnd ? 1.6 : 0.5;
+        if (anchors.socket) {
+          plugged = atEnd ? 1 : 0;
+          scrubbed = THREE.MathUtils.smoothstep(y, anchors.docHeight - viewport * 1.35, anchors.docHeight - viewport - 80);
+        }
+        heat = atEnd ? 1.6 : 0.5;
       } else if (cable.projectId !== undefined) {
         const port = anchors.ports.find((q) => q.id === cable.projectId);
         plugged = port && port.y - y < viewport * 0.8 ? 1 : 0;
+        scrubbed = port ? seatedBy(y, port.y, viewport) : 0;
         if (world.project === cable.projectId) heat = 2.2;
         else if (world.project !== null) heat = 0;
       }
       const tail = u.uTail.value;
-      tail[i] = still ? 1 : THREE.MathUtils.damp(tail[i], plugged, 6, dt);
+      // Reduced motion: the scroll position seats each plug, so nothing moves on its own.
+      tail[i] = still ? scrubbed : THREE.MathUtils.damp(tail[i], plugged, 6, dt);
       u.uHeat.value[i] = still ? 0 : THREE.MathUtils.damp(u.uHeat.value[i], heat, 6, dt);
     });
     scrollState.tail = u.uTail.value;

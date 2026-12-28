@@ -4,7 +4,6 @@ export const scrollState = {
   viewport: 1,
   /** Smoothed scroll speed in viewports per second. */
   speed: 0,
-  atEnd: false,
   /** False until a mouse has moved, so nothing reacts to a pointer that is not there. */
   pointerActive: false,
   /** Current plug blend per cable. */

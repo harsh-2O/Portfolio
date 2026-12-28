@@ -4,7 +4,7 @@
  * y points up. Every cable has two poses, A (tangled, unplugged) and B (combed,
  * plugged); the vertex shader blends between them.
  */
-import { CatmullRomCurve3, Vector3 } from 'three';
+import { MathUtils, Vector3 } from 'three';
 
 export const PX = 0.01;
 /** Widest page that uses the narrow layout. Matches `media.lg`, where the columns collapse. */
@@ -12,8 +12,8 @@ export const COMPACT_MAX = 1024;
 
 /** Rings per region: hero tangle, spine through the timeline, then projects to the end. */
 export const HERO_RINGS = 420;
-export const SPINE_RINGS = 180;
-export const TAIL_RINGS = 600;
+const SPINE_RINGS = 180;
+const TAIL_RINGS = 600;
 export const RINGS = HERO_RINGS + SPINE_RINGS + TAIL_RINGS;
 /** Rings before this use the comb blend, rings after it the plug blend. Both poses agree here. */
 export const SPLIT_RING = HERO_RINGS + SPINE_RINGS / 2;
@@ -58,7 +58,7 @@ export interface Paths {
 }
 
 /** Small deterministic generator so the tangle is the same on every visit. */
-export function random(seed: number): () => number {
+function random(seed: number): () => number {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -69,7 +69,7 @@ export function random(seed: number): () => number {
 }
 
 /** Hexagonal packing around the core cable, nearest slots first. */
-export function packOffsets(count: number, spacing: number): [number, number][] {
+function packOffsets(count: number, spacing: number): [number, number][] {
   const slots: [number, number][] = [];
   for (let q = -4; q <= 4; q++) {
     for (let r = -4; r <= 4; r++) slots.push([spacing * (q + r / 2), spacing * r * 0.866]);
@@ -92,52 +92,115 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 type Region = [Vector3[], Vector3[], Vector3[]];
 
+/**
+ * Centripetal Catmull-Rom through `points`, the same curve as three's `CatmullRomCurve3`, which works
+ * out the segment again for every sample. Samples here come in order, so each segment is worked out once.
+ */
+export function curveSampler(points: Vector3[]): (at: number, out: Float64Array, o: number) => void {
+  const last = points.length - 1;
+  const c = new Float64Array(12);
+  let current = -1;
+  const enter = (i: number) => {
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    // Past either end the curve carries on in a straight line.
+    const p0 = i > 0 ? points[i - 1] : p1.clone().sub(p2).add(p1);
+    const p3 = i + 2 <= last ? points[i + 2] : p2.clone().sub(p1).add(p2);
+    let d0 = Math.pow(p0.distanceToSquared(p1), 0.25);
+    let d1 = Math.pow(p1.distanceToSquared(p2), 0.25);
+    let d2 = Math.pow(p2.distanceToSquared(p3), 0.25);
+    if (d1 < 1e-4) d1 = 1;
+    if (d0 < 1e-4) d0 = d1;
+    if (d2 < 1e-4) d2 = d1;
+    const axis = (o: number, x0: number, x1: number, x2: number, x3: number) => {
+      const t1 = ((x1 - x0) / d0 - (x2 - x0) / (d0 + d1) + (x2 - x1) / d1) * d1;
+      const t2 = ((x2 - x1) / d1 - (x3 - x1) / (d1 + d2) + (x3 - x2) / d2) * d1;
+      c[o] = x1;
+      c[o + 1] = t1;
+      c[o + 2] = -3 * x1 + 3 * x2 - 2 * t1 - t2;
+      c[o + 3] = 2 * x1 - 2 * x2 + t1 + t2;
+    };
+    axis(0, p0.x, p1.x, p2.x, p3.x);
+    axis(4, p0.y, p1.y, p2.y, p3.y);
+    axis(8, p0.z, p1.z, p2.z, p3.z);
+    current = i;
+  };
+  return (at, out, o) => {
+    const i = Math.min(last - 1, Math.floor(at));
+    if (i !== current) enter(i);
+    const t = at - i;
+    for (let k = 0; k < 3; k++) out[o + k] = c[k * 4] + t * (c[k * 4 + 1] + t * (c[k * 4 + 2] + t * c[k * 4 + 3]));
+  };
+}
+
+const REGION_RINGS = [HERO_RINGS, SPINE_RINGS, TAIL_RINGS];
+/** Curve samples taken per ring before spacing the rings out. */
+const OVERSAMPLE = 3;
+/* Scratch space, reused by every cable. */
+const pts = new Float64Array((Math.max(...REGION_RINGS) * OVERSAMPLE + 1) * 3);
+const len = new Float64Array(Math.max(...REGION_RINGS) * OVERSAMPLE + 1);
+const rings = new Float64Array(RINGS * 3);
+
 /** One curve through all three regions, resampled so rings crowd where the cable bends. */
 function sample(regions: Region, out: Float32Array, normals: Float32Array, row: number): void {
   const points = regions.flat();
-  const curve = new CatmullRomCurve3(points, false, 'centripetal');
-  const counts = [HERO_RINGS, SPINE_RINGS, TAIL_RINGS];
+  const pointAt = curveSampler(points);
   const last = points.length - 1;
-  const rings: Vector3[] = [];
-  const before = new Vector3();
-  const after = new Vector3();
 
   let startIndex = 0;
+  let ring = 0;
   regions.forEach((region, r) => {
     const endIndex = Math.min(last, startIndex + region.length);
-    const dense = counts[r] * 3;
-    const pts: Vector3[] = [];
-    const len = [0];
+    const dense = REGION_RINGS[r] * OVERSAMPLE;
+    let bx = 0;
+    let by = 0;
+    let bz = 0;
+    let before = 0;
     for (let i = 0; i <= dense; i++) {
-      pts.push(curve.getPoint(mix(startIndex, endIndex, i / dense) / last));
+      const o = i * 3;
+      pointAt(mix(startIndex, endIndex, i / dense), pts, o);
       if (i === 0) continue;
-      const step = pts[i].distanceTo(pts[i - 1]);
-      const turn = i > 1 ? before.subVectors(pts[i - 1], pts[i - 2]).angleTo(after.subVectors(pts[i], pts[i - 1])) : 0;
-      len.push(len[i - 1] + step + turn * BEND_WEIGHT);
+      const x = pts[o] - pts[o - 3];
+      const y = pts[o + 1] - pts[o - 2];
+      const z = pts[o + 2] - pts[o - 1];
+      const step = Math.sqrt(x * x + y * y + z * z);
+      const cos = (x * bx + y * by + z * bz) / (step * before);
+      // Two samples on the same spot count as a right angle, as in Vector3.angleTo.
+      const turn = i === 1 ? 0 : step * before === 0 ? Math.PI / 2 : Math.acos(Math.min(1, Math.max(-1, cos)));
+      len[i] = len[i - 1] + step + turn * BEND_WEIGHT;
+      bx = x;
+      by = y;
+      bz = z;
+      before = step;
     }
     let k = 0;
     // The final region includes its end point; the others leave it to the next region.
-    const steps = r === 2 ? counts[r] - 1 : counts[r];
-    for (let i = 0; i < counts[r]; i++) {
+    const steps = r === 2 ? REGION_RINGS[r] - 1 : REGION_RINGS[r];
+    for (let i = 0; i < REGION_RINGS[r]; i++, ring++) {
       const target = (len[dense] * i) / steps;
       while (k < dense - 1 && len[k + 1] < target) k++;
-      const span = len[k + 1] - len[k] || 1;
-      rings.push(pts[k].clone().lerp(pts[k + 1], Math.min(1, (target - len[k]) / span)));
+      const t = Math.min(1, (target - len[k]) / (len[k + 1] - len[k] || 1));
+      for (let axis = 0; axis < 3; axis++) rings[ring * 3 + axis] = mix(pts[k * 3 + axis], pts[k * 3 + 3 + axis], t);
     }
     startIndex = endIndex;
   });
 
   const tangent = new Vector3();
   const normal = new Vector3(0, 0, 1);
+  const p = new Vector3();
+  const neighbour = new Vector3();
   let distance = 0;
   for (let i = 0; i < RINGS; i++) {
-    const p = rings[i];
-    if (i > 0) distance += p.distanceTo(rings[i - 1]) * PX;
-    tangent.subVectors(rings[Math.min(RINGS - 1, i + 1)], rings[Math.max(0, i - 1)]).normalize();
+    p.fromArray(rings, i * 3);
+    if (i > 0) distance += p.distanceTo(neighbour.fromArray(rings, (i - 1) * 3)) * PX;
+    tangent.fromArray(rings, Math.min(RINGS - 1, i + 1) * 3).sub(neighbour.fromArray(rings, Math.max(0, i - 1) * 3)).normalize();
     normal.addScaledVector(tangent, -normal.dot(tangent)).normalize();
     const o = (row * RINGS + i) * 4;
-    out.set([p.x * PX, p.y * PX, p.z * PX, distance], o);
-    normals.set([normal.x, normal.y, normal.z, 0], o);
+    out[o] = p.x * PX;
+    out[o + 1] = p.y * PX;
+    out[o + 2] = p.z * PX;
+    out[o + 3] = distance;
+    normal.toArray(normals, o);
   }
 }
 
@@ -316,4 +379,9 @@ export function cableEnd(paths: Paths, cable: number, blend: number, out: Vector
   const b = a + RINGS * 4;
   const p = paths.position;
   return out.set(mix(p[a], p[b], blend), mix(p[a + 1], p[b + 1], blend), mix(p[a + 2], p[b + 2], blend));
+}
+
+/** How far a plug or tie at page position `target` is seated, 0 to 1, from the scroll position alone. */
+export function seatedBy(scrollY: number, target: number, viewport: number): number {
+  return MathUtils.smoothstep(scrollY, target - viewport * 0.92, target - viewport * 0.6);
 }

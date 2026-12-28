@@ -38,8 +38,3 @@ export const headingSection = css`
   letter-spacing: -0.04em;
   line-height: 0.98;
 `;
-
-export const bodyText = css`
-  font-size: var(--text-body);
-  line-height: 1.65;
-`;

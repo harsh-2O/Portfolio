@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import styled from '@emotion/styled';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -80,7 +80,6 @@ function Rig({ still, shadows, isDark }: { still: boolean; shadows: boolean; isD
     scrollState.speed = still ? 0 : THREE.MathUtils.damp(scrollState.speed, THREE.MathUtils.clamp(speed, -4, 4), 5, dt);
     scrollState.y = y;
     scrollState.viewport = viewport;
-    scrollState.atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
 
     const active = scrollState.pointerActive && !still;
     lean.current.x = THREE.MathUtils.damp(lean.current.x, active ? state.pointer.x : 0, 3, dt);
@@ -155,26 +154,40 @@ function Governor({ max }: { max: number }) {
 }
 
 /**
- * Draws everything once, off-screen parts included, while the visitor is still on the hero.
- * Compiling is not enough: drivers build the pipeline and upload geometry on the first real draw.
+ * Holds its children back until their shaders are compiled, so the page never waits for the GPU driver.
+ * Then draws everything once, off-screen parts included, while the visitor is still on the hero:
+ * drivers build the pipeline and upload geometry on the first real draw.
  */
-function WarmUp() {
+function WarmUp({ children }: { children: ReactNode }) {
   const { gl, scene, camera, invalidate } = useThree();
+  const group = useRef<THREE.Group>(null);
   useEffect(() => {
-    const hidden: THREE.Object3D[] = [];
-    const culled: THREE.Object3D[] = [];
-    scene.traverse((o) => {
-      if (!o.visible) hidden.push(o);
-      if (o.frustumCulled) culled.push(o);
-      o.visible = true;
-      o.frustumCulled = false;
+    let alive = true;
+    void gl.compileAsync(scene, camera).then(() => {
+      if (!alive || !group.current) return;
+      group.current.visible = true;
+      const hidden: THREE.Object3D[] = [];
+      const culled: THREE.Object3D[] = [];
+      scene.traverse((o) => {
+        if (!o.visible) hidden.push(o);
+        if (o.frustumCulled) culled.push(o);
+        o.visible = true;
+        o.frustumCulled = false;
+      });
+      gl.render(scene, camera);
+      hidden.forEach((o) => (o.visible = false));
+      culled.forEach((o) => (o.frustumCulled = true));
+      invalidate();
     });
-    gl.render(scene, camera);
-    hidden.forEach((o) => (o.visible = false));
-    culled.forEach((o) => (o.frustumCulled = true));
-    invalidate();
+    return () => {
+      alive = false;
+    };
   }, [gl, scene, camera, invalidate]);
-  return null;
+  return (
+    <group ref={group} visible={false}>
+      {children}
+    </group>
+  );
 }
 
 /** Under reduced motion nothing runs on its own: draw only when the page or the hover state changes. */
@@ -186,11 +199,20 @@ function DrawOnDemand() {
     const stop = getLenis()?.on('scroll', () => advance(performance.now()));
     // A few frames over, to catch the hover and section changes that React applies just after the event.
     const draw = () => invalidate(20);
-    const events = ['scroll', 'pointermove', 'focusin', 'resize'];
+    const events = ['pointermove', 'focusin', 'resize'];
     events.forEach((e) => window.addEventListener(e, draw, { passive: true }));
+    // Only after the page rests: drawing here as well would render every scrolled frame twice.
+    let settle = 0;
+    const onScroll = () => {
+      window.clearTimeout(settle);
+      settle = window.setTimeout(draw, 100);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     draw();
     return () => {
       stop?.();
+      window.clearTimeout(settle);
+      window.removeEventListener('scroll', onScroll);
       events.forEach((e) => window.removeEventListener(e, draw));
     };
   }, [invalidate, advance]);
@@ -257,6 +279,10 @@ export default memo(function WorldCanvas() {
         frameloop={still ? 'demand' : 'always'}
         camera={{ fov: FOV, position: [0, 0, 17] }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping }}
+        onCreated={({ gl }) => {
+          // Reading the shader logs makes the browser wait for the compiler.
+          gl.debug.checkShaderErrors = import.meta.env.DEV;
+        }}
         eventSource={document.documentElement}
         eventPrefix="client"
         style={{ pointerEvents: 'none' }}
@@ -265,12 +291,11 @@ export default memo(function WorldCanvas() {
         <Rig still={still} shadows={!compact} isDark={isDarkMode} />
         {still ? <DrawOnDemand /> : <Governor max={maxDpr} />}
         {anchors && paths && (
-          <>
+          <WarmUp>
             <Loom anchors={anchors} cables={cables} paths={paths} radialSegments={compact ? 7 : 11} still={still} shadows={!compact} />
             <Hardware anchors={anchors} cables={cables} paths={paths} compact={compact} still={still} isDark={isDarkMode} />
             <StrippedCable width={anchors.width} still={still} isDark={isDarkMode} />
-            <WarmUp />
-          </>
+          </WarmUp>
         )}
       </Canvas>
     </Frame>

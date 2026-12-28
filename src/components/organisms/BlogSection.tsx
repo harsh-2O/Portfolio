@@ -50,7 +50,7 @@ export default function BlogSection() {
         <SectionHeader
           title="Writing"
           titleId="blog-title"
-          subtitle="Notes on retrieval systems and agent tooling."
+          subtitle="What I am learning about how AI models work, with the numbers worked out and the code to run."
         />
 
         <List>

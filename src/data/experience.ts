@@ -16,7 +16,7 @@ export const experienceSections: ExperienceSectionData[] = [
         subtitle: 'Searce Inc.',
         date: 'Jul 2024 – Aug 2025',
         bullets: [
-          'Built Go-based automated refactoring system with Cursor AI + prompt engineering — 4× productivity (4 days/Lambda → 4 Lambdas in 4 days).',
+          'Built Go-based automated refactoring system with Cursor AI + prompt engineering: 4× productivity (4 days/Lambda → 4 Lambdas in 4 days).',
           'Delivered production RAG system over stock market data with 30+ backend APIs in 22 days.',
           'Architected cloud-agnostic, interface-driven AWS Lambda transformation system.',
           'Reduced incident response from 2 hours to under 5 minutes (97% improvement).',
@@ -48,7 +48,7 @@ export const experienceSections: ExperienceSectionData[] = [
         subtitle: 'iHub-Data, IIIT Hyderabad',
         date: 'May 2022 – Jul 2022',
         bullets: [
-          'Selected for Srishti Research Internship — analyzed large-scale traffic datasets using H3 indexing and ML.',
+          'Selected for Srishti Research Internship: analyzed large-scale traffic datasets using H3 indexing and ML.',
           'Identified accident-prone zones, contributing to predictive road safety systems.',
         ],
       },
@@ -71,7 +71,7 @@ export const experienceSections: ExperienceSectionData[] = [
     title: 'Achievements & Leadership',
     items: [
       {
-        title: 'IMPACT Hackathon — Runner-Up',
+        title: 'IMPACT Hackathon, Runner-Up',
         subtitle: 'GiftAbled · Cisco, Walmart Global Tech, Allstate, Publicis Sapient',
         date: 'May 2021',
         bullets: [
@@ -79,7 +79,7 @@ export const experienceSections: ExperienceSectionData[] = [
         ],
       },
       {
-        title: 'Niti Vishleshak — National Finalist (2nd Place)',
+        title: 'Niti Vishleshak, National Finalist (2nd Place)',
         subtitle: 'Indian Institute of Management Bangalore',
         date: 'Aug 2021',
         bullets: [

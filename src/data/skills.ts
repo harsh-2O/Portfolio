@@ -68,9 +68,9 @@ export const skillCategories: SkillCategory[] = [
         level: 95,
         demand: 92,
         description: 'AI-native IDE with agentic multi-file editing, background agents, and deep codebase awareness.',
-        detail: 'Daily driver for all dev work. Custom .cursor/rules/ per project enforce commit style, efficiency patterns, and code quality. Agent Skills (SKILL.md) automate repeatable workflows like PR splitting, Slack digests, and superdev team simulation \u2014 saving 40\u201360% on token spend vs unguided prompting.',
+        detail: 'Daily driver for all dev work. Custom .cursor/rules/ per project enforce commit style, efficiency patterns, and code quality. Agent Skills (SKILL.md) automate repeatable workflows like PR splitting, Slack digests, and superdev team simulation, saving 40\u201360% on token spend vs unguided prompting.',
         meta: [
-          { key: 'USE_CASE', value: 'Daily driver \u2014 all dev work' },
+          { key: 'USE_CASE', value: 'Daily driver: all dev work' },
           { key: 'TOKEN_SAVE', value: '40\u201360% vs unguided prompting' },
           { key: 'KEY_CONFIG', value: '.cursor/rules/ + SKILL.md' },
           { key: 'SKILLS_AUTHORED', value: '10+ (superdev, digest, loop)' },
@@ -92,7 +92,7 @@ export const skillCategories: SkillCategory[] = [
         level: 82,
         demand: 85,
         description: 'Model Context Protocol servers that connect LLMs to external APIs, data, and tools.',
-        detail: 'Running Atlassian MCP (Jira + Confluence read/write), Slack MCP for digest skills, and GitHub MCP for PR workflows. Each server gives agents real context instead of hallucinated guesses \u2014 the single biggest token-saver in agentic setups.',
+        detail: 'Running Atlassian MCP (Jira + Confluence read/write), Slack MCP for digest skills, and GitHub MCP for PR workflows. Each server gives agents real context instead of hallucinated guesses: the single biggest token-saver in agentic setups.',
         meta: [
           { key: 'ACTIVE', value: 'Atlassian, Slack, GitHub' },
           { key: 'IMPACT', value: 'Real context > hallucination' },
@@ -104,11 +104,11 @@ export const skillCategories: SkillCategory[] = [
         level: 90,
         demand: 95,
         description: "Anthropic\u2019s LLM family for long-context reasoning, coding, and structured analysis.",
-        detail: 'Primary model for complex multi-file refactors and architectural decisions (Opus/Sonnet). Extended thinking mode for debugging. 200K context window means full codebase awareness without chunking \u2014 critical for large PRs.',
+        detail: 'Primary model for complex multi-file refactors and architectural decisions (Opus/Sonnet). Extended thinking mode for debugging. 200K context window means full codebase awareness without chunking, critical for large PRs.',
         meta: [
           { key: 'MODELS', value: 'Opus 4, Sonnet 4 (daily)' },
           { key: 'USE_CASE', value: 'Multi-file refactors, architecture' },
-          { key: 'CONTEXT', value: '200K tokens \u2014 full codebase' },
+          { key: 'CONTEXT', value: '200K tokens: full codebase' },
         ],
       },
       {
@@ -120,7 +120,7 @@ export const skillCategories: SkillCategory[] = [
         meta: [
           { key: 'USE_CASE', value: 'Fast iterations, batch tasks' },
           { key: 'STRENGTH', value: 'Vision mode for UI review' },
-          { key: 'COST', value: 'Lower \u2014 default for high-volume' },
+          { key: 'COST', value: 'Lower: default for high-volume' },
         ],
       },
       {
@@ -131,7 +131,7 @@ export const skillCategories: SkillCategory[] = [
         detail: 'Primary use: research and comparison against Claude/GPT outputs. 1M+ context window useful for ingesting entire repos or long documents in a single pass.',
         meta: [
           { key: 'USE_CASE', value: 'Research, cross-model comparison' },
-          { key: 'CONTEXT', value: '1M+ tokens \u2014 full repo ingestion' },
+          { key: 'CONTEXT', value: '1M+ tokens: full repo ingestion' },
         ],
       },
       {
@@ -139,7 +139,7 @@ export const skillCategories: SkillCategory[] = [
         level: 80,
         demand: 78,
         description: 'Reusable SKILL.md instruction packs that guide AI agents on specialized, repeatable tasks.',
-        detail: 'Authored 10+ skills: superdev (team simulation), slack-daily-digest, split-to-prs, create-rule, loop (interval execution). Each skill has a SKILL.md with structured instructions \u2014 agents follow them instead of improvising, cutting token waste by 30\u201350%.',
+        detail: 'Authored 10+ skills: superdev (team simulation), slack-daily-digest, split-to-prs, create-rule, loop (interval execution). Each skill has a SKILL.md with structured instructions: agents follow them instead of improvising, cutting token waste by 30\u201350%.',
         meta: [
           { key: 'AUTHORED', value: '10+ production skills' },
           { key: 'TOP_SKILLS', value: 'superdev, digest, split-to-prs' },
@@ -151,7 +151,7 @@ export const skillCategories: SkillCategory[] = [
         level: 85,
         demand: 82,
         description: 'Project-level AI rules and conventions for consistent, on-brand code generation.',
-        detail: 'Every project gets .cursor/rules/ with: efficiency rules (batch tool calls, no re-reads), commit protocols (HEREDOC messages, no --amend unless safe), post-task AskQuestion loops, and complexity headers. Rules persist across sessions \u2014 no re-explaining conventions.',
+        detail: 'Every project gets .cursor/rules/ with: efficiency rules (batch tool calls, no re-reads), commit protocols (HEREDOC messages, no --amend unless safe), post-task AskQuestion loops, and complexity headers. Rules persist across sessions: no re-explaining conventions.',
         meta: [
           { key: 'COVERS', value: 'Efficiency, commits, post-task loops' },
           { key: 'PATTERN', value: 'Persist across sessions' },

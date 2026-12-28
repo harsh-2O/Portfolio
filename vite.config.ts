@@ -44,7 +44,6 @@ export default defineConfig({
             ) {
               return 'vendor-react';
             }
-            if (has(id, 'react-intersection-observer')) return 'vendor-observe';
           }
           if (id.includes('commonjsHelpers')) return 'vendor-react';
           if (id.includes('/src/data/blog')) return 'content-blog';

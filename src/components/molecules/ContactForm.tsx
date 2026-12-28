@@ -256,7 +256,7 @@ export default function ContactForm() {
           </motion.span>
         </Submit>
         <Aside aria-live="polite">
-          {status === 'sent' ? 'Draft ready — send it from your mail app.' : 'Opens in your mail app'}
+          {status === 'sent' ? 'Draft ready. Send it from your mail app.' : 'Opens in your mail app'}
         </Aside>
       </Actions>
     </Form>

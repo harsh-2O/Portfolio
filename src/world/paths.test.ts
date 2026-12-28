@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Vector3 } from 'three';
-import { buildPaths, HERO_RINGS, PX, RINGS, SPLIT_RING, type Anchors, type Cable } from './paths.ts';
+import { CatmullRomCurve3, Vector3 } from 'three';
+import { buildPaths, curveSampler, HERO_RINGS, PX, RINGS, seatedBy, SPLIT_RING, type Anchors, type Cable } from './paths.ts';
 
 const anchors: Anchors = {
   width: 1440, viewport: 900, docHeight: 12000, spineTop: 2000, spineX: 600,
@@ -67,5 +67,26 @@ test('no cable in the tangle is folded tighter than its own thickness', () => {
         assert.ok(bend > cable.radius * 2, `${width}px, cable ${i} bends to ${bend.toFixed(0)}px at ring ${r}`);
       }
     });
+  }
+});
+
+test('scrolling seats plugs one after another, not all at once', () => {
+  const viewport = 900;
+  const [first, second] = [4200, 4800];
+  assert.equal(seatedBy(0, first, viewport), 0, 'loose at the top of the page');
+  const whenFirstSeats = first - viewport * 0.6;
+  assert.equal(seatedBy(whenFirstSeats, first, viewport), 1);
+  assert.equal(seatedBy(whenFirstSeats, second, viewport), 0, 'the next row waits for its turn');
+});
+
+test('the curve sampler follows the same curve as three', () => {
+  const points = [[0, 0, 0], [3, 1, 0], [3, 1, 0], [4, 8, 2], [-5, 9, 1], [0, 20, 0]].map((p) => new Vector3(...p));
+  const curve = new CatmullRomCurve3(points, false, 'centripetal');
+  const sampleAt = curveSampler(points);
+  const got = new Float64Array(3);
+  for (let i = 0; i <= 500; i++) {
+    const at = (i / 500) * (points.length - 1);
+    sampleAt(at, got, 0);
+    near(curve.getPoint(i / 500).distanceTo(new Vector3(...got)), 0, 1e-9, `point at ${at}`);
   }
 });

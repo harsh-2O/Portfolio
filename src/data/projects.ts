@@ -45,7 +45,7 @@ export const projects: Project[] = [
     year: '2024',
     category: 'AI & Machine Learning',
     description:
-      'A production-grade Retrieval-Augmented Generation system built at SEARCE — enabling natural-language queries over large-scale stock market datasets with 30+ real-time backend APIs.',
+      'A production-grade Retrieval-Augmented Generation system built at SEARCE, enabling natural-language queries over large-scale stock market datasets with 30+ real-time backend APIs.',
     accent: '#0071e3',
     tags: ['Python', 'LangChain', 'FastAPI', 'BigQuery', 'RAG', 'LLMs', 'Docker'],
     highlights: [
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'AI & Machine Learning',
     description:
-      'A machine learning system that learns user-specific voice characteristics from audio samples and reproduces personalized speech patterns — bridging signal processing and generative AI.',
+      'A machine learning system that learns user-specific voice characteristics from audio samples and reproduces personalized speech patterns, bridging signal processing and generative AI.',
     image: apeLogo,
     accent: '#af52de',
     tags: ['Python', 'Librosa', 'Scikit-learn', 'MFCC', 'Regression', 'GAN (planned)'],
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'AI & Machine Learning',
     description:
-      'An extractive summarizer that scrapes web pages and condenses content using NLP — reducing reading time by 30–40% with graph-based sentence ranking (NetworkX) and Trafilatura extraction.',
+      'An extractive summarizer that scrapes web pages and condenses content using NLP, reducing reading time by 30–40% with graph-based sentence ranking (NetworkX) and Trafilatura extraction.',
     accent: '#5856d6',
     repoUrl: 'https://github.com/harsh-2O/Summeriz-IT',
     tags: ['Python', 'NLTK', 'NetworkX', 'BeautifulSoup', 'Trafilatura', 'NLP'],
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'AI & Machine Learning',
     description:
-      'A Python library of machine learning algorithms implemented from scratch — covering core supervised and unsupervised methods for data science and ML coursework at IIIT Vadodara.',
+      'A Python library of machine learning algorithms implemented from scratch: covering core supervised and unsupervised methods for data science and ML coursework at IIIT Vadodara.',
     accent: '#30b0c7',
     repoUrl: 'https://github.com/harsh-2O/PyMLAlgos',
     tags: ['Python', 'Scikit-learn', 'NumPy', 'ML Algorithms', 'Education'],
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'AI & Machine Learning',
     description:
-      'Implementation of the Image Quilting algorithm for texture synthesis and transfer — stitching patches from a sample texture with minimum-error boundary cuts for seamless, visually coherent output.',
+      'Implementation of the Image Quilting algorithm for texture synthesis and transfer: stitching patches from a sample texture with minimum-error boundary cuts for seamless, visually coherent output.',
     accent: '#ff9500',
     repoUrl: 'https://github.com/harsh-2O/Image-Quilting-for-Texture-Synthesis-and-Transfer',
     tags: ['Python', 'Jupyter', 'Computer Vision', 'Image Processing', 'NumPy'],
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Data Science & Analytics',
     description:
-      'Industry-level carbon emissions analysis across global sectors — merging Climate TRACE, LSE product-level carbon intensities, and ResourceTradeEarth datasets to track and compare normalized carbon footprints.',
+      'Industry-level carbon emissions analysis across global sectors, merging Climate TRACE, LSE product-level carbon intensities, and ResourceTradeEarth datasets to track and compare normalized carbon footprints.',
     image: carbonLogo,
     accent: '#34c759',
     repoUrl: 'https://github.com/harsh-2O/carbon-footprint-analysis',
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Data Science & Analytics',
     description:
-      'A Jupyter-based analytics suite over the YouTube Data API — exploring comment sentiment, like patterns, upload cadence, and channel behavior with line charts, bar charts, and scatter plots.',
+      'A Jupyter-based analytics suite over the YouTube Data API: exploring comment sentiment, like patterns, upload cadence, and channel behavior with line charts, bar charts, and scatter plots.',
     accent: '#ff3b30',
     repoUrl: 'https://github.com/harsh-2O/YouTube_DataAPI_Analysis',
     tags: ['Python', 'Jupyter', 'YouTube API', 'Pandas', 'Visualization', 'NLP'],
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     bullets: [
       'Pulled video metadata, comments, and engagement metrics via the YouTube Data API v3.',
       'Analyzed comment sentiment, like distributions, and upload patterns across channels.',
-      'Organized pipeline into `data/` and `notebooks/` directories for reproducible analysis.',
+      'Organized pipeline into data/ and notebooks/ directories for reproducible analysis.',
       'Built visualizations (line, bar, scatter) to surface trends in the YouTube ecosystem.',
     ],
   },
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Full-Stack & Web',
     description:
-      'A full-stack social media REST API with React frontend — user accounts, posts, follows, likes, comments, and JWT authentication. Built with Node.js, Express, and MongoDB.',
+      'A full-stack social media REST API with React frontend: user accounts, posts, follows, likes, comments, and JWT authentication. Built with Node.js, Express, and MongoDB.',
     image: sociobuzzLogo,
     accent: '#ff6b35',
     repoUrl: 'https://github.com/harsh-2O/Sociabuzz',
@@ -234,7 +234,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Full-Stack & Web',
     description:
-      'A blockchain web app for secure Ether transfers — React + Tailwind UI with MetaMask wallet integration and Hardhat smart contract validation on the Ethereum testnet.',
+      'A blockchain web app for secure Ether transfers: React + Tailwind UI with MetaMask wallet integration and Hardhat smart contract validation on the Ethereum testnet.',
     accent: '#627eea',
     repoUrl: 'https://github.com/harsh-2O/Krypt',
     tags: ['React', 'Tailwind', 'Ethereum', 'MetaMask', 'Hardhat', 'Solidity'],
@@ -252,12 +252,12 @@ export const projects: Project[] = [
   },
   {
     id: 11,
-    title: 'DeadChat \u2014 Real-Time Chat',
+    title: 'DeadChat',
     subtitle: 'Socket.io · JavaScript · Live Messaging',
     year: '2022',
     category: 'Full-Stack & Web',
     description:
-      'DeadChat is a real-time online chat web application built for Dead Society — live messaging with Socket.io, HTML/CSS/JS frontend, and persistent room-based conversations.',
+      'DeadChat is a real-time online chat web application built for Dead Society: live messaging with Socket.io, HTML/CSS/JS frontend, and persistent room-based conversations.',
     accent: '#00c7be',
     repoUrl: 'https://github.com/harsh-2O/RealTime_Chat_Application',
     tags: ['JavaScript', 'Socket.io', 'HTML/CSS', 'WebSockets', 'Real-time'],
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Full-Stack & Web',
     description:
-      'A lightweight React todo list app for creating, updating, and deleting tasks within an active browser session — clean component architecture with local state management.',
+      'A lightweight React todo list app for creating, updating, and deleting tasks within an active browser session, with clean component architecture with local state management.',
     accent: '#64d2ff',
     repoUrl: 'https://github.com/harsh-2O/Reactodo',
     tags: ['React', 'JavaScript', 'Frontend', 'SPA'],
@@ -305,7 +305,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Developer Tools',
     description:
-      'A VS Code productivity extension for creating, managing, and tracking daily tasks — with MySQL-backed persistence and GitHub OAuth so tasks sync across machines.',
+      'A VS Code productivity extension for creating, managing, and tracking daily tasks, with MySQL-backed persistence and GitHub OAuth so tasks sync across machines.',
     accent: '#32ade6',
     repoUrl: 'https://github.com/harsh-2O/TaskNinja_VsTodo',
     tags: ['TypeScript', 'Svelte', 'VS Code API', 'MySQL', 'GitHub OAuth'],
@@ -328,7 +328,7 @@ export const projects: Project[] = [
     year: '2023',
     category: 'Developer Tools',
     description:
-      'A plagiarism detection tool built for Code Combat — the annual coding contest at Horizon, IIIT Vadodara ICD — to flag similar submissions and uphold contest integrity.',
+      'A plagiarism detection tool built for Code Combat, the annual coding contest at Horizon, IIIT Vadodara ICD, to flag similar submissions and uphold contest integrity.',
     accent: '#bf5af2',
     repoUrl: 'https://github.com/harsh-2O/Code-Combat-2023',
     tags: ['JavaScript', 'Plagiarism Detection', 'Contest', 'IIIT Vadodara'],

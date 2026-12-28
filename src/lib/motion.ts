@@ -6,17 +6,12 @@ export {
   m as motion,
   AnimatePresence,
   LazyMotion,
-  LayoutGroup,
   MotionConfig,
-  domAnimation,
   domMax,
-  useAnimation,
-  useInView,
   useMotionValue,
-  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
 
-export type { MotionValue, Transition, Variants } from 'framer-motion';
+export type { Transition, Variants } from 'framer-motion';

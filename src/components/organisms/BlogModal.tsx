@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import styled from '@emotion/styled';
 import { AnimatePresence, motion, useScroll } from '../../lib/motion';
 import { overlayFade, panelIn } from '../../motion/variants';
 import { readTimeMinutes } from '../../lib/readTime';
+import CodeBlock from '../molecules/CodeBlock';
 import { hideScrollbar } from '../../styles/hideScrollbar';
 import { media } from '../../styles/mixins';
 import type { BlogPost } from '../../types';
@@ -48,8 +49,7 @@ const Article = styled(motion.div)`
   }
 `;
 
-/** Reading progress for the article body. */
-const Progress = styled(motion.div)`
+const ProgressBar = styled(motion.div)`
   position: absolute;
   top: 0;
   left: 0;
@@ -165,6 +165,60 @@ const Paragraph = styled.p`
   }
 `;
 
+const Heading = styled.h3`
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-primary);
+`;
+
+const Bullets = styled.ul`
+  padding-left: 1.2rem;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--text-muted);
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+`;
+
+const InlineCode = styled.code`
+  font-family: var(--font-code);
+  font-size: 0.88em;
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+`;
+
+const Sources = styled.div`
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+
+  ul {
+    margin-top: 0.5rem;
+    padding-left: 1.2rem;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+`;
+
 const Tags = styled.ul`
   list-style: none;
   display: flex;
@@ -213,10 +267,40 @@ const Close = styled.button`
   }
 `;
 
-const isHeading = (text: string) => text.startsWith('**');
-
+/** Inline `code` and **bold**. */
 function renderInline(text: string) {
-  return text.split(/\*\*(.*?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+  return text.split(/(`[^`]+`|\*\*.+?\*\*)/g).map((part, i) => {
+    if (i % 2 === 0) return part;
+    return part.startsWith('`') ? (
+      <InlineCode key={i}>{part.slice(1, -1)}</InlineCode>
+    ) : (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    );
+  });
+}
+
+/** Reading progress for the article body. Rendered after the scroller, whose ref it reads. */
+function Progress({ container }: { container: RefObject<HTMLDivElement | null> }) {
+  const { scrollYProgress } = useScroll({ container });
+  return <ProgressBar style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
+}
+
+function Block({ text }: { text: string }) {
+  if (text.startsWith('```')) {
+    const [open, ...lines] = text.split('\n');
+    return <CodeBlock language={open.slice(3)} code={lines.slice(0, -1).join('\n')} maxHeight={420} />;
+  }
+  if (text.startsWith('## ')) return <Heading>{text.slice(3)}</Heading>;
+  if (text.startsWith('- ')) {
+    return (
+      <Bullets>
+        {text.split('\n').map((line, i) => (
+          <li key={i}>{renderInline(line.slice(2))}</li>
+        ))}
+      </Bullets>
+    );
+  }
+  return <Paragraph>{renderInline(text)}</Paragraph>;
 }
 
 export default function BlogModal({ post, onClose }: BlogModalProps) {
@@ -224,7 +308,6 @@ export default function BlogModal({ post, onClose }: BlogModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({ container: scrollRef });
 
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -277,7 +360,6 @@ export default function BlogModal({ post, onClose }: BlogModalProps) {
             onClick={(e) => e.stopPropagation()}
             onKeyDown={onKeyDown}
           >
-            <Progress style={{ scaleX: scrollYProgress }} aria-hidden="true" />
             <Close ref={closeRef} type="button" onClick={onClose} aria-label="Close article" data-cursor="Close">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -306,12 +388,25 @@ export default function BlogModal({ post, onClose }: BlogModalProps) {
                 )}
 
                 <Body>
-                  {rest.map((para) => (
-                    <Paragraph key={para.slice(0, 48)} data-heading={isHeading(para) || undefined}>
-                      {renderInline(para)}
-                    </Paragraph>
+                  {rest.map((block, i) => (
+                    <Block key={i} text={block} />
                   ))}
                 </Body>
+
+                {post.sources && (
+                  <Sources>
+                    <TakeawayLabel>Sources</TakeawayLabel>
+                    <ul>
+                      {post.sources.map((s) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="noreferrer">
+                            {s.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </Sources>
+                )}
 
                 <Tags>
                   {post.tags.map((tag) => (
@@ -320,6 +415,7 @@ export default function BlogModal({ post, onClose }: BlogModalProps) {
                 </Tags>
               </Inner>
             </Scroll>
+            <Progress container={scrollRef} />
           </Article>
         </Overlay>
       )}

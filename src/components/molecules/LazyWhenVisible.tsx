@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { startTransition, useEffect, useRef, useState, type ReactNode } from 'react';
 import { on } from '../../lib/events';
 
 interface LazyWhenVisibleProps {
@@ -21,7 +21,8 @@ export default function LazyWhenVisible({
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
-  useEffect(() => on('mount-all', () => setVisible(true)), []);
+  // A transition, so mounting every section at once is sliced up and never blocks a tap or a scroll.
+  useEffect(() => on('mount-all', () => startTransition(() => setVisible(true))), []);
 
   useEffect(() => {
     const el = ref.current;

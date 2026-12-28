@@ -1,4 +1,4 @@
-export const breakpoints = {
+const breakpoints = {
   xxs: '374px',
   xs: '374px',
   sm: '480px',

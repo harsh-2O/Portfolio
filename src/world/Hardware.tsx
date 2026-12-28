@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { cableEnd, PX, seatCables, type Anchors, type Cable, type Paths } from './paths';
+import { cableEnd, PX, seatCables, seatedBy, type Anchors, type Cable, type Paths } from './paths';
 import { scrollState } from './scrollState';
 
 interface HardwareProps {
@@ -89,8 +89,8 @@ export default function Hardware({ anchors, cables, paths, compact, still, isDar
     if (lamps.current?.instanceColor) lamps.current.instanceColor.needsUpdate = true;
 
     anchors.ties.forEach((y, i) => {
-      const seen = still || y - scrollState.y < scrollState.viewport * 0.78 ? 1 : 0;
-      cinch.current[i] = still ? 1 : THREE.MathUtils.damp(cinch.current[i] ?? 0, seen, 7, dt);
+      const seen = y - scrollState.y < scrollState.viewport * 0.78 ? 1 : 0;
+      cinch.current[i] = still ? seatedBy(scrollState.y, y, scrollState.viewport) : THREE.MathUtils.damp(cinch.current[i] ?? 0, seen, 7, dt);
       const t = cinch.current[i];
       const r = bundle * (1.45 - 0.42 * t);
       o.position.set((anchors.spineX - halfWidth) * PX, -y * PX, 0);

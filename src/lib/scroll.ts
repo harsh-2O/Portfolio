@@ -1,6 +1,6 @@
 /**
  * Smooth scroll (Lenis) singleton plus the helpers every scroll consumer uses.
- * Under `prefers-reduced-motion` jumps are instant and the glide is cut short. Lenis still runs:
+ * Under `prefers-reduced-motion` jumps are instant. Wheel scrolling still goes through Lenis:
  * native scrolling moves the page before the 3D canvas can redraw, which tears the two apart.
  */
 import Lenis from 'lenis';
@@ -25,9 +25,10 @@ export function initSmoothScroll(): () => void {
   if (lenis) return () => {};
   lenis = new Lenis({
     autoRaf: true,
-    // Lenis's own reduced mode steps a wheel mouse in jumps, so the shorter glide is set here.
+    // Lenis's own reduced mode steps a wheel mouse in jumps. The glide only follows the visitor's
+    // own input, like trackpad momentum, so it is the same for everyone.
     respectReducedMotion: false,
-    lerp: prefersReducedMotion() ? 0.3 : 0.1,
+    lerp: 0.1,
     smoothWheel: true,
     syncTouch: false,
     anchors: false,
@@ -41,7 +42,7 @@ export function initSmoothScroll(): () => void {
 export const getLenis = () => lenis;
 
 /** Current fixed-header height in px (from the CSS variable). */
-export function headerOffset(): number {
+function headerOffset(): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
   const parsed = parseFloat(raw);
   return Number.isFinite(parsed) ? parsed : 60;

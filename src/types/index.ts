@@ -80,7 +80,9 @@ export interface BlogPost {
   accent: string;
   /** Key points shown in the card preview */
   highlights: string[];
+  /** One block per entry: paragraph, `## heading`, `- ` list, or fenced code. See BlogModal. */
   content: string[];
+  sources?: { title: string; url: string }[];
 }
 
 export type NavSection = 'home' | 'resume' | 'projects' | 'skills' | 'blog' | 'contact';

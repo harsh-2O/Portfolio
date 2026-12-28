@@ -1,5 +1,4 @@
 /** Single source of truth for public site URL and contact details. */
-export const SITE_URL = 'https://portfolio-delta-one-30.vercel.app';
 
 export const CONTACT = {
   email: 'hdmehta406@gmail.com',
